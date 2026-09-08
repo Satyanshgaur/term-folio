@@ -3,8 +3,8 @@ import { useState } from 'react';
 import Home from './pages/Home';
 import ProjectDetail from './pages/ProjectDetail';
 import BlogPost from './pages/BlogPost';
+import Minddump from './pages/Minddump';
 import Navigation from './components/layout/Navigation';
-import Footer from './components/layout/Footer';
 import CustomCursor from './components/layout/CustomCursor';
 import ThreeConstellationBackground from './components/layout/ThreeConstellationBackground';
 
@@ -49,12 +49,10 @@ function AppContent() {
           />
           <Route path="/projects/:id" element={<ProjectDetail />} />
           <Route path="/blog/:id" element={<BlogPost />} />
+          <Route path="/minddump" element={<Minddump />} />
+          <Route path="/minddump/:id" element={<BlogPost />} />
         </Routes>
       </main>
-
-      <div className={`fixed bottom-0 w-full z-[100] transition-opacity duration-1000 ${hasEntered ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
-        <Footer />
-      </div>
     </div>
   );
 }

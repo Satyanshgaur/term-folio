@@ -76,13 +76,15 @@ const Navigation: React.FC<NavigationProps> = ({ isTerminalMode, onToggleView })
             <span className="material-symbols-outlined text-[20px]">database</span>
           </a>
         </div>
-        <button 
-          onClick={() => window.location.href = 'mailto:satyanshgaur0@gmail.com'}
-          className="px-3 sm:px-4 py-1.5 bg-syntax-purple/20 text-syntax-purple border border-syntax-purple/30 font-mono text-[11px] uppercase tracking-widest hover:bg-syntax-purple/30 transition-all rounded"
+        <a 
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-3 sm:px-4 py-1.5 bg-[#FFDE59]/15 text-[#FFDE59] border border-[#FFDE59]/30 font-mono text-[11px] uppercase tracking-widest hover:bg-[#FFDE59]/25 transition-all rounded flex items-center gap-1.5 font-bold shadow-[0_0_15px_rgba(255,222,89,0.15)]"
         >
-          <span className="hidden sm:inline">Resume</span>
-          <span className="sm:hidden material-symbols-outlined text-[18px]">description</span>
-        </button>
+          <span className="hidden sm:inline">Resume PDF</span>
+          <span className="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+        </a>
       </div>
     </header>
   );

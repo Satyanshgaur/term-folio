@@ -22,6 +22,7 @@ export default {
         "error-red": "#ff5f57",
         "warn-yellow": "#febc2e",
         "success-green": "#28c840",
+        "cine-yellow": "#FFDE59",
       },
       borderRadius: {
         DEFAULT: "0.25rem",
@@ -38,6 +39,8 @@ export default {
       },
       fontFamily: {
         mono: ["JetBrains Mono", "monospace"],
+        sans: ["Geist", "Arial", "Helvetica", "Inter", "sans-serif"],
+        display: ["Syne", "Geist", "sans-serif"],
       },
     },
   },

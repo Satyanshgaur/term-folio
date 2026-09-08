@@ -121,10 +121,15 @@ const KnowledgeGraph: React.FC = () => {
   );
 
   const filterRef = useRef(filter);
-  filterRef.current = filter;
-
   const activeFocusIdRef = useRef<string | null>(null);
-  activeFocusIdRef.current = hoveredNodeId || selectedNodeId;
+
+  useEffect(() => {
+    filterRef.current = filter;
+  }, [filter]);
+
+  useEffect(() => {
+    activeFocusIdRef.current = hoveredNodeId || selectedNodeId;
+  }, [hoveredNodeId, selectedNodeId]);
 
   // 3D Scene setup
   useEffect(() => {
@@ -370,8 +375,8 @@ const KnowledgeGraph: React.FC = () => {
           const nA = nodes[i];
           const nB = nodes[j];
           let dx = nB.x - nA.x;
-          let dy = nB.y - nA.y;
-          let dz = nB.z - nA.z;
+          const dy = nB.y - nA.y;
+          const dz = nB.z - nA.z;
           if (dx === 0 && dy === 0 && dz === 0) dx = 0.1;
           const distSq = dx * dx + dy * dy + dz * dz;
           const dist = Math.sqrt(distSq);

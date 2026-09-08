@@ -28,3 +28,9 @@ dist-ssr
 # Custom local photos directory (root only)
 /photos/
 
+
+# Temporary screenshots
+WhatsApp Image*
+Pasted image*
+
+/Satyansh_Gaur_CV*.pdf

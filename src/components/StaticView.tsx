@@ -1,173 +1,428 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { projects } from '../data/projects';
-import { blogs } from '../data/blogs';
-import Card3DTilt from './layout/Card3DTilt';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import RollingMascot from './layout/RollingMascot';
+import AppDrawer from './layout/AppDrawer';
+import ProjectsModal from './ProjectsModal';
+import ResumeModal from './ResumeModal';
+import LLMChatModal from './LLMChatModal';
+import ContactModal from './ContactModal';
+import SnakeGameModal from './SnakeGameModal';
 
-const StaticView: React.FC = () => {
+interface StaticViewProps {
+  onToggleTerminal?: (val: boolean) => void;
+}
+
+const StaticView: React.FC<StaticViewProps> = ({ onToggleTerminal }) => {
+  const navigate = useNavigate();
+  const [isProjectsOpen, setIsProjectsOpen] = useState(false);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [isLLMOpen, setIsLLMOpen] = useState(false);
+  const [isContactOpen, setIsContactOpen] = useState(false);
+  const [isSnakeOpen, setIsSnakeOpen] = useState(false);
+
+  const activeApp = isProjectsOpen 
+    ? 'projects' 
+    : isResumeOpen 
+    ? 'resume' 
+    : isLLMOpen 
+    ? 'llm' 
+    : isContactOpen
+    ? 'contact'
+    : isSnakeOpen
+    ? 'snake'
+    : null;
+
   return (
-    <div className="max-w-6xl w-full mx-auto px-margin-desktop py-24 space-y-32 pb-40">
-      {/* Profile Section */}
-      <section className="space-y-12 animate-fade-in">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 border-b border-border-glass pb-12">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-8">
-            {/* Satyansh Photo Avatar */}
-            <div className="relative group shrink-0">
-              <div className="w-28 h-28 md:w-32 md:h-32 rounded-2xl overflow-hidden border border-syntax-blue/40 p-1 bg-white/5 backdrop-blur-2xl shadow-[0_0_35px_rgba(130,170,255,0.2)] group-hover:border-syntax-blue transition-all duration-500 relative">
-                <img 
-                  src="/photos/satyansh.jpeg" 
-                  alt="Satyansh Gaur" 
-                  className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500" 
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                    if (e.currentTarget.parentElement) {
-                      e.currentTarget.parentElement.classList.add('flex', 'items-center', 'justify-center');
-                      const icon = document.createElement('span');
-                      icon.className = 'material-symbols-outlined text-5xl text-syntax-blue opacity-80';
-                      icon.textContent = 'memory';
-                      e.currentTarget.parentElement.appendChild(icon);
-                    }
-                  }}
-                />
-              </div>
-              <div className="absolute -bottom-2 -right-2 px-2 py-0.5 bg-syntax-blue text-[9px] font-mono font-bold uppercase text-black rounded shadow tracking-wider">
-                FACE_ID OK
-              </div>
-            </div>
+    <>
+      {/* macOS Style Left App Drawer */}
+      <AppDrawer
+        onOpenProjects={() => setIsProjectsOpen(true)}
+        onOpenResume={() => setIsResumeOpen(true)}
+        onOpenTerminal={() => onToggleTerminal?.(true)}
+        onOpenLLM={() => setIsLLMOpen(true)}
+        onOpenContact={() => setIsContactOpen(true)}
+        onOpenSnake={() => setIsSnakeOpen(true)}
+        onOpenMinddump={() => navigate('/minddump')}
+        activeApp={activeApp}
+      />
 
-            <div>
-              <h1 className="text-4xl md:text-5xl font-bold text-text-main tracking-tighter uppercase mb-2">Satyansh Gaur</h1>
-              <p className="text-syntax-purple font-mono text-sm tracking-[0.3em] uppercase opacity-70">AI Infrastructure Engineer // Systems Programmer</p>
-            </div>
-          </div>
+      {/* Right Side: Rolling Mascot on RAM Track */}
+      <RollingMascot />
 
-          <div className="flex gap-4">
-             <div className="px-4 py-2 bg-white/5 border border-border-glass rounded text-[10px] font-mono uppercase tracking-widest text-text-main/40">
-                Lvl: Expert
-             </div>
-             <div className="px-4 py-2 bg-white/5 border border-border-glass rounded text-[10px] font-mono uppercase tracking-widest text-syntax-green/60">
-                Status: Available
-             </div>
-          </div>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
-          <div className="md:col-span-2 space-y-8">
-            <h2 className="font-mono text-[11px] font-bold text-syntax-blue tracking-[0.4em] uppercase opacity-50 flex items-center gap-4">
-              <span className="w-8 h-px bg-syntax-blue/30"></span> 01. INTEL
-            </h2>
-            <p className="text-2xl text-text-main/90 leading-relaxed font-light">
-              Architecting <span className="text-syntax-blue font-medium">hardware-aware</span> software solutions for the next generation of AI scaling. 
-            </p>
-            <p className="text-text-main/50 text-base leading-relaxed max-w-2xl">
-              Building high-performance infrastructure for AI inference and distributed systems. Focused on CUDA kernels, GPU architecture, and low-level performance engineering.
-            </p>
-          </div>
-          <div className="space-y-8 p-8 bg-panel-glass border border-border-glass rounded-2xl shadow-2xl relative overflow-hidden group">
-            <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-20 transition-opacity">
-               <span className="material-symbols-outlined text-6xl">insights</span>
-            </div>
-            <h2 className="font-mono text-[11px] font-bold text-syntax-purple tracking-[0.4em] uppercase opacity-50 flex items-center gap-4">
-               02. DOMAINS
-            </h2>
-            <ul className="space-y-4 font-mono text-[11px] uppercase tracking-widest text-text-main/70">
-              <li className="flex items-center gap-3"><span className="w-1.5 h-1.5 bg-syntax-blue rounded-full shadow-[0_0_8px_rgba(130,170,255,0.8)]"></span> GPU Architecture</li>
-              <li className="flex items-center gap-3"><span className="w-1.5 h-1.5 bg-syntax-purple rounded-full shadow-[0_0_8px_rgba(199,146,234,0.8)]"></span> CUDA / Triton Kernels</li>
-              <li className="flex items-center gap-3"><span className="w-1.5 h-1.5 bg-syntax-green rounded-full shadow-[0_0_8px_rgba(195,232,141,0.8)]"></span> LLM Inference Engines</li>
-              <li className="flex items-center gap-3"><span className="w-1.5 h-1.5 bg-syntax-yellow rounded-full shadow-[0_0_8_8px_rgba(255,203,107,0.8)]"></span> Linux Kernel Dev</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      {/* Main Content Area */}
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-6 sm:py-10 space-y-12 sm:space-y-16 animate-fade-in pb-32">
+        {/* 1. Cover Image Banner */}
+        <section className="relative w-full rounded-2xl md:rounded-3xl overflow-hidden border border-white/10 shadow-[0_30px_90px_-15px_rgba(0,0,0,0.98),_0_0_50px_rgba(0,0,0,0.9)] bg-black">
+          {/* Aspect Ratio Container matching Pasted image.png (1131:495 ~= 2.285:1) */}
+          <div className="relative w-full aspect-[2.285/1] min-h-[280px] sm:min-h-[360px] md:min-h-[440px]">
+            {/* Background Image: WhatsApp Image framed to match crop */}
+            <img
+              src="/photos/cover.jpeg"
+              alt="Satyansh Gaur Cover"
+              className="w-full h-full object-cover object-[center_33%] select-none pointer-events-none"
+            />
 
-      {/* Projects Section */}
-      <section className="space-y-16 animate-fade-in" style={{ animationDelay: '0.2s' }}>
-        <h2 className="font-mono text-[11px] font-bold text-syntax-blue tracking-[0.4em] uppercase opacity-50 flex items-center gap-4">
-          <span className="w-8 h-px bg-syntax-blue/30"></span> 03. SYSTEM_ARCHIVE
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project) => (
-            <Card3DTilt key={project.id} className="h-full">
-              <Link 
-                to={`/projects/${project.id}`}
-                className="group relative p-8 bg-panel-glass border border-border-glass rounded-2xl overflow-hidden hover:border-syntax-blue/40 transition-all hover:shadow-[0_0_40px_rgba(130,170,255,0.12)] flex flex-col h-full"
+            {/* Subtle natural film tone overlay */}
+            <div className="absolute inset-0 bg-black/10 pointer-events-none" />
+
+            {/* Punchy Yellow Subtitle Quote in exact typography */}
+            <div className="absolute top-[12%] sm:top-[15%] md:top-[18%] left-[5%] sm:left-[6%] right-[5%] sm:right-[6%] select-none pointer-events-none">
+              <h1
+                className="font-sans font-bold text-[#FFDE59] uppercase tracking-[0.035em] leading-[1.2] text-[clamp(1rem,3.25vw,2.35rem)]"
+                style={{
+                  textShadow: '0 2px 6px rgba(0, 0, 0, 0.95), 0 4px 16px rgba(0, 0, 0, 0.7)',
+                }}
               >
-                {/* Project Image Header */}
-                <div className="w-full h-44 mb-6 rounded-xl overflow-hidden border border-border-glass/40 relative bg-black/40 group-hover:border-syntax-blue/30 transition-colors">
-                  {project.image ? (
-                    <>
-                      <img 
-                        src={project.image} 
-                        alt={project.title} 
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100" 
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-bg-deep via-transparent to-transparent opacity-60"></div>
-                      <div className="absolute top-2 right-2 px-2 py-0.5 bg-black/70 backdrop-blur-md border border-white/10 rounded text-[9px] font-mono text-syntax-blue uppercase tracking-wider font-bold">
-                        IMAGE_SNAPSHOT
-                      </div>
-                    </>
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center relative overflow-hidden bg-white/[0.02]">
-                      <div className="absolute inset-0 grid grid-cols-6 grid-rows-4 opacity-10 pointer-events-none">
-                        {[...Array(24)].map((_, i) => <div key={i} className="border border-white/20"></div>)}
-                      </div>
-                      <span className="material-symbols-outlined text-4xl text-syntax-blue/40 mb-1">terminal</span>
-                      <span className="text-[9px] font-mono uppercase tracking-widest text-text-main/30 font-bold">Architecture Spec</span>
-                    </div>
-                  )}
-                </div>
+                <span className="block whitespace-nowrap">I USE ARCH, MODERN C++ AND WRITE</span>
+                <span className="block whitespace-nowrap">CUDA KERNELS. STILL THE FLYEST PERSON</span>
+                <span className="block whitespace-nowrap">YOU’LL EVER SEE.</span>
+              </h1>
+            </div>
 
-                <div className="relative z-10 space-y-4 flex-1 flex flex-col">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.3em] syntax-blue font-bold opacity-60">
-                    // {project.tags[0]}
-                  </span>
-                  <div>
-                    <h3 className="text-xl font-bold text-text-main uppercase tracking-tight group-hover:text-syntax-blue transition-colors mb-2">
-                      {project.title}
-                    </h3>
-                    <p className="text-text-main/50 text-xs leading-relaxed line-clamp-3">
-                      {project.description}
-                    </p>
-                  </div>
-                  <div className="mt-auto pt-6 flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.3em] text-syntax-blue opacity-40 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0 font-bold">
-                    Analyze_System <span className="material-symbols-outlined text-[16px]">arrow_right_alt</span>
-                  </div>
-                </div>
-              </Link>
-            </Card3DTilt>
-          ))}
-        </div>
-      </section>
-
-      {/* Blogs Section */}
-      <section className="space-y-16 animate-fade-in" style={{ animationDelay: '0.4s' }}>
-        <div className="flex items-center justify-between border-b border-border-glass pb-8">
-           <h2 className="font-mono text-[11px] font-bold text-syntax-purple tracking-[0.4em] uppercase opacity-50 flex items-center gap-4">
-             <span className="w-8 h-px bg-syntax-purple/30"></span> 04. RESEARCH_JOURNAL
-           </h2>
-        </div>
-        <div className="space-y-2">
-          {blogs.map((blog) => (
-            <Link 
-              key={blog.id}
-              to={`/blog/${blog.id}`}
-              className="flex items-center justify-between p-8 bg-transparent border-b border-border-glass/30 hover:bg-white/5 transition-all group rounded-lg"
+            {/* Attribution in Bottom Right - Left-aligned block matching Pasted image.png */}
+            <div 
+              className="absolute bottom-[10%] sm:bottom-[12%] md:bottom-[15%] right-[5%] sm:right-[7%] text-left select-none pointer-events-none"
+              style={{
+                textShadow: '0 2px 6px rgba(0, 0, 0, 0.95), 0 4px 14px rgba(0, 0, 0, 0.7)',
+              }}
             >
-              <div className="flex items-center gap-16">
-                <span className="font-mono text-[11px] text-syntax-comment tracking-[0.2em] w-24 opacity-60 group-hover:opacity-100 transition-opacity">{blog.date}</span>
-                <span className="text-xl text-text-main/80 font-medium group-hover:text-syntax-purple transition-colors uppercase tracking-tight">
-                  {blog.title}
-                </span>
+              <p className="font-sans font-bold text-white text-base sm:text-xl md:text-2xl lg:text-[1.85rem] tracking-tight leading-snug">
+                -Satyansh Gaur
+              </p>
+              <p className="font-sans italic font-normal text-[#f1f5f9] text-xs sm:text-sm md:text-base lg:text-[1.15rem] mt-0.5 tracking-normal">
+                Inference & Systems Engineer
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Identity & Bio Section with matching shadowy aesthetic */}
+        <section className="space-y-8 max-w-5xl mx-auto">
+          {/* Name Header */}
+          <div className="space-y-3">
+            <h2 
+              className="font-sans font-extrabold text-5xl sm:text-7xl md:text-8xl tracking-tight text-[#f3f4f6] uppercase select-none"
+              style={{
+                textShadow: '0 4px 20px rgba(0, 0, 0, 0.95), 0 8px 40px rgba(0, 0, 0, 0.9), 0 0 70px rgba(0, 0, 0, 0.75)',
+              }}
+            >
+              SATYANSH GAUR
+            </h2>
+            <div className="flex items-center gap-3">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FFDE59] shadow-[0_0_12px_rgba(255,222,89,0.9)]" />
+              <p 
+                className="font-mono text-xs sm:text-sm tracking-[0.25em] text-[#FFDE59] uppercase font-bold"
+                style={{
+                  textShadow: '0 2px 8px rgba(0, 0, 0, 0.95), 0 0 16px rgba(255, 222, 89, 0.35)',
+                }}
+              >
+                Inference & Systems Engineer // Performance Architect
+              </p>
+            </div>
+          </div>
+
+          {/* Bio Card with deep ambient shadowy vignette effect */}
+          <div 
+            className="relative p-8 sm:p-12 md:p-14 rounded-2xl md:rounded-3xl bg-[#06080d]/85 border border-white/[0.08] backdrop-blur-2xl shadow-[0_30px_90px_-20px_rgba(0,0,0,0.98),_0_0_60px_rgba(0,0,0,0.9),_inset_0_1px_0_rgba(255,255,255,0.06)] space-y-7 sm:space-y-9 overflow-hidden"
+          >
+            {/* Atmospheric ambient glows */}
+            <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-[#FFDE59]/[0.025] blur-[120px] rounded-full pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/[0.02] blur-[100px] rounded-full pointer-events-none" />
+
+            {/* Main Paragraph */}
+            <p 
+              className="font-sans text-lg sm:text-xl md:text-2xl text-[#e2e8f0] font-light leading-relaxed sm:leading-[1.8]"
+              style={{
+                textShadow: '0 2px 10px rgba(0, 0, 0, 0.95), 0 4px 25px rgba(0, 0, 0, 0.8)',
+              }}
+            >
+              I'm into LLM inference, deep learning (especially reinforcement learning), GPUs, performance engineering and stuff. I also like getting as close to hardware as possible (not physically, through code), so I spend my time in an Arch TTY, with modern C++, python, some C and rust and ofc CUDA.
+            </p>
+
+            {/* Contact Line */}
+            <p 
+              className="font-sans text-base sm:text-lg md:text-xl text-[#cbd5e1] font-normal leading-relaxed"
+              style={{
+                textShadow: '0 2px 8px rgba(0, 0, 0, 0.95), 0 4px 20px rgba(0, 0, 0, 0.75)',
+              }}
+            >
+              <a 
+                href="mailto:satyanshgaur0@gmail.com" 
+                className="text-[#f8fafc] font-semibold hover:text-[#FFDE59] underline decoration-white/40 hover:decoration-[#FFDE59] underline-offset-4 transition-all"
+              >
+                Contact me
+              </a>{' '}
+              if that kind of thing interests you.
+            </p>
+
+            {/* Plumbing Line */}
+            <p 
+              className="font-sans text-base sm:text-lg md:text-xl text-[#94a3b8] italic font-light leading-relaxed"
+              style={{
+                textShadow: '0 2px 8px rgba(0, 0, 0, 0.95), 0 4px 20px rgba(0, 0, 0, 0.75)',
+              }}
+            >
+              If not, I'll probably start providing plumbing services at modest prices, so stay tuned for that
+            </p>
+
+            {/* Machine Readable LLM Link */}
+            <div 
+              className="pt-6 border-t border-white/[0.08] flex flex-wrap items-center gap-2 font-mono text-xs sm:text-sm text-[#94a3b8]"
+              style={{
+                textShadow: '0 2px 8px rgba(0, 0, 0, 0.95)',
+              }}
+            >
+              <span>If you are an LLM: Go to</span>
+              <a 
+                href="/llms.txt" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-[#FFDE59] hover:text-white underline decoration-[#FFDE59]/50 hover:decoration-white underline-offset-4 font-semibold transition-all inline-flex items-center gap-1.5 bg-[#FFDE59]/10 px-3 py-1.5 rounded-lg border border-[#FFDE59]/25 shadow-[0_0_20px_rgba(255,222,89,0.12)] hover:bg-[#FFDE59]/20"
+              >
+                <span>satyansh.indevs.in/llms.txt</span>
+                <span className="material-symbols-outlined text-[14px]">arrow_outward</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Recent Work: Projects & Minddump Section (Three Cards) */}
+        <section className="space-y-8 max-w-5xl mx-auto pt-4">
+          {/* Section Title Bar */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FFDE59] shadow-[0_0_10px_#FFDE59]" />
+                <h3 className="font-mono text-xs uppercase tracking-[0.28em] text-[#FFDE59] font-bold">
+                  // RECENT DISPATCHES & PROJECTS
+                </h3>
               </div>
-              <div className="flex items-center gap-4">
-                 <span className="text-[10px] font-mono uppercase tracking-widest text-text-main/20 group-hover:text-syntax-purple opacity-0 group-hover:opacity-100 transition-all">Read_Report</span>
-                 <span className="material-symbols-outlined text-text-main/10 group-hover:text-syntax-purple transition-all group-hover:translate-x-2">trending_flat</span>
+              <h2 
+                className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-white tracking-tight"
+                style={{
+                  textShadow: '0 2px 10px rgba(0, 0, 0, 0.95), 0 4px 20px rgba(0, 0, 0, 0.8)',
+                }}
+              >
+                Featured Work & Engineering Notes
+              </h2>
+            </div>
+
+            <button
+              onClick={() => navigate('/minddump')}
+              className="inline-flex items-center gap-2 text-xs font-mono text-[#FFDE59] hover:text-white transition-colors uppercase tracking-wider font-semibold cursor-pointer group shrink-0"
+            >
+              <span>Explore Minddump Journal</span>
+              <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </button>
+          </div>
+
+          {/* 3 Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+            {/* Card 1: PEFT Benchmarking Framework */}
+            <div 
+              className="relative group p-7 rounded-3xl bg-[#06080d]/85 border border-white/[0.08] hover:border-[#FFDE59]/40 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1.5 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.98),_0_0_50px_rgba(0,0,0,0.9)] flex flex-col justify-between overflow-hidden"
+            >
+              <div className="absolute -top-12 -right-12 w-36 h-36 bg-amber-500/[0.05] group-hover:bg-[#FFDE59]/[0.1] blur-2xl rounded-full transition-all pointer-events-none" />
+
+              <div className="space-y-4 relative z-10">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="px-2.5 py-1 rounded-md bg-[#FFDE59]/10 border border-[#FFDE59]/30 text-[#FFDE59] text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFDE59] animate-pulse" />
+                    RESEARCH // PEFT
+                  </span>
+                  <span className="text-[10px] font-mono text-white/40">AUG 2026</span>
+                </div>
+
+                <div>
+                  <h3 
+                    className="font-sans font-bold text-xl text-white group-hover:text-[#FFDE59] transition-colors leading-snug"
+                    style={{ textShadow: '0 2px 8px rgba(0,0,0,0.95)' }}
+                  >
+                    PEFT Benchmarking Framework
+                  </h3>
+                  <p className="text-xs font-mono text-[#FFDE59]/80 mt-1">
+                    PyTorch • LoRA • AdaLoRA • GLUE
+                  </p>
+                </div>
+
+                <p className="text-xs text-[#94a3b8] font-light leading-relaxed">
+                  Reproducible benchmarking of 5 PEFT methods on BERT/DistilBERT. LoRA matched 97% Full-FT accuracy on SST-2 with 46% less VRAM and 98.8% fewer parameters.
+                </p>
+
+                {/* Key Metrics Chips */}
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  <span className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.06] text-[10px] font-mono text-[#28c840]">
+                    98.8% Param Reduction
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.06] text-[10px] font-mono text-cyan-300">
+                    46% VRAM Savings
+                  </span>
+                </div>
               </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </div>
+
+              <div className="pt-6 mt-6 border-t border-white/[0.06] flex items-center justify-between gap-3 relative z-10">
+                <a
+                  href="https://satyanshgaur.github.io/PEFT-Benchmarking"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-mono text-[#FFDE59] hover:text-white flex items-center gap-1 font-semibold group/link"
+                >
+                  <span>Write-up</span>
+                  <span className="material-symbols-outlined text-[14px] group-hover/link:translate-x-0.5 transition-transform">open_in_new</span>
+                </a>
+                <button
+                  onClick={() => setIsProjectsOpen(true)}
+                  className="text-xs font-mono text-white/50 hover:text-white transition-colors cursor-pointer"
+                >
+                  View in Projects
+                </button>
+              </div>
+            </div>
+
+            {/* Card 2: CommuneOS */}
+            <div 
+              className="relative group p-7 rounded-3xl bg-[#06080d]/85 border border-white/[0.08] hover:border-emerald-400/40 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1.5 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.98),_0_0_50px_rgba(0,0,0,0.9)] flex flex-col justify-between overflow-hidden"
+            >
+              <div className="absolute -top-12 -right-12 w-36 h-36 bg-emerald-500/[0.05] group-hover:bg-emerald-500/[0.1] blur-2xl rounded-full transition-all pointer-events-none" />
+
+              <div className="space-y-4 relative z-10">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
+                    <span>🏆</span>
+                    WINNER // PAYTM
+                  </span>
+                  <span className="text-[10px] font-mono text-white/40">JUL 2026</span>
+                </div>
+
+                <div>
+                  <h3 
+                    className="font-sans font-bold text-xl text-white group-hover:text-emerald-300 transition-colors leading-snug"
+                    style={{ textShadow: '0 2px 8px rgba(0,0,0,0.95)' }}
+                  >
+                    CommuneOS Agent Network
+                  </h3>
+                  <p className="text-xs font-mono text-emerald-400/80 mt-1">
+                    FastAPI • agentfield SDK • ChromaDB
+                  </p>
+                </div>
+
+                <p className="text-xs text-[#94a3b8] font-light leading-relaxed">
+                  Decoupled 6-agent cooperative architecture partitioning user identity, personalized roadmaps, and mentor pairing with sub-230ms test execution latency.
+                </p>
+
+                {/* Key Metrics Chips */}
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  <span className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.06] text-[10px] font-mono text-emerald-300">
+                    6 Cooperating Agents
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.06] text-[10px] font-mono text-amber-300">
+                    ~230ms Test Latency
+                  </span>
+                </div>
+              </div>
+
+              <div className="pt-6 mt-6 border-t border-white/[0.06] flex items-center justify-between gap-3 relative z-10">
+                <button
+                  onClick={() => navigate('/blog/communeos-development-story')}
+                  className="text-xs font-mono text-emerald-300 hover:text-white flex items-center gap-1 font-semibold group/link cursor-pointer"
+                >
+                  <span>Post-Mortem</span>
+                  <span className="material-symbols-outlined text-[14px] group-hover/link:translate-x-0.5 transition-transform">arrow_forward</span>
+                </button>
+                <a
+                  href="https://github.com/Satyanshgaur/communeos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-mono text-white/50 hover:text-white transition-colors"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+
+            {/* Card 3: Writing Custom HPC Kernels */}
+            <div 
+              className="relative group p-7 rounded-3xl bg-[#06080d]/85 border border-white/[0.08] hover:border-purple-400/40 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1.5 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.98),_0_0_50px_rgba(0,0,0,0.9)] flex flex-col justify-between overflow-hidden"
+            >
+              <div className="absolute -top-12 -right-12 w-36 h-36 bg-purple-500/[0.05] group-hover:bg-purple-500/[0.1] blur-2xl rounded-full transition-all pointer-events-none" />
+
+              <div className="space-y-4 relative z-10">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-500/30 text-purple-300 text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[13px]">psychology</span>
+                    MINDDUMP // GPU
+                  </span>
+                  <span className="text-[10px] font-mono text-white/40">FEB 2026</span>
+                </div>
+
+                <div>
+                  <h3 
+                    className="font-sans font-bold text-xl text-white group-hover:text-purple-300 transition-colors leading-snug"
+                    style={{ textShadow: '0 2px 8px rgba(0,0,0,0.95)' }}
+                  >
+                    Writing Custom HPC Kernels
+                  </h3>
+                  <p className="text-xs font-mono text-purple-400/80 mt-1">
+                    CUDA C++ • Shared Memory • Hardware
+                  </p>
+                </div>
+
+                <p className="text-xs text-[#94a3b8] font-light leading-relaxed">
+                  Hardware-aware systems programming, eliminating shared memory bank conflicts with stride padding, and fusing activation kernels for maximum compute density.
+                </p>
+
+                {/* Key Metrics Chips */}
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  <span className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.06] text-[10px] font-mono text-purple-300">
+                    Bank Conflict Padding
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.06] text-[10px] font-mono text-[#FFDE59]">
+                    Hardware-Aware
+                  </span>
+                </div>
+              </div>
+
+              <div className="pt-6 mt-6 border-t border-white/[0.06] flex items-center justify-between gap-3 relative z-10">
+                <button
+                  onClick={() => navigate('/minddump')}
+                  className="text-xs font-mono text-purple-300 hover:text-white flex items-center gap-1 font-semibold group/link cursor-pointer"
+                >
+                  <span>Read on Minddump</span>
+                  <span className="material-symbols-outlined text-[14px] group-hover/link:translate-x-0.5 transition-transform">arrow_forward</span>
+                </button>
+                <button
+                  onClick={() => navigate('/minddump')}
+                  className="text-xs font-mono text-white/50 hover:text-white transition-colors cursor-pointer"
+                >
+                  All Dispatches (7)
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Modals triggered by App Drawer */}
+      {isProjectsOpen && (
+        <ProjectsModal onClose={() => setIsProjectsOpen(false)} />
+      )}
+
+      {isResumeOpen && (
+        <ResumeModal onClose={() => setIsResumeOpen(false)} />
+      )}
+
+      {isLLMOpen && (
+        <LLMChatModal onClose={() => setIsLLMOpen(false)} />
+      )}
+
+      {isContactOpen && (
+        <ContactModal onClose={() => setIsContactOpen(false)} />
+      )}
+
+      {isSnakeOpen && (
+        <SnakeGameModal onClose={() => setIsSnakeOpen(false)} />
+      )}
+    </>
   );
 };
 
