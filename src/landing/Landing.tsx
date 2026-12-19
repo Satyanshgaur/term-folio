@@ -14,6 +14,30 @@ interface LandingProps {
 const FACES: [string, string][] = [['01', 'About'], ['02', 'Record'], ['03', 'Work'], ['05', 'Timeline']];
 const TAGS = ['LLM inference', 'C++ / CUDA', 'Systems', 'Kaggle', 'Hackathons'];
 
+// Images are from the projects' own repos; `alt` says what the picture shows.
+interface Art {
+  src: string;
+  alt: string;
+  extra?: { src: string; alt: string };
+}
+const ART: Record<string, Art> = {
+  makaar: {
+    src: '/img/makaar.webp',
+    alt: 'makaar review screen: a handwritten page next to the text it recognised',
+    extra: { src: '/img/makaar-accuracy.webp', alt: 'Bar chart of makaar error rates against Gemini' },
+  },
+  PIPEPYE: { src: '/img/pipepye.webp', alt: 'Chart: SpMV speedup over a single CPU thread as problem size grows' },
+  RainCast: { src: '/img/raincast.webp', alt: 'Diagram: satellite to ground station links, with rain fade in São Paulo' },
+  'PEFT-Benchmarking': { src: '/img/peft.webp', alt: 'PEFT benchmark summary dashboard: accuracy and GPU memory by method' },
+};
+
+const FLOATS = [
+  { src: '/img/makaar.webp', cap: 'makaar', cls: 'f1' },
+  { src: '/img/raincast.webp', cap: 'RainCast', cls: 'f2' },
+  { src: '/img/pipepye.webp', cap: 'PIPEPYE', cls: 'f3' },
+  { src: '/img/peft.webp', cap: 'PEFT-Benchmarking', cls: 'f4' },
+];
+
 const clock = () =>
   new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date());
 
@@ -22,14 +46,16 @@ const Marquee: React.FC<{ dark?: boolean }> = ({ dark }) => (
     <div className="lp-marquee-track">
       {[0, 1].map((k) => (
         <span key={k}>
-          {TAGS.map((t) => (
-            <i key={t}>{t}</i>
+          {TAGS.map((t, i) => (
+            <i key={t} className={i % 2 ? 'serif' : undefined}>{t}</i>
           ))}
         </span>
       ))}
     </div>
   </div>
 );
+
+const BADGE = 'INFERENCE ✦ SYSTEMS ✦ C++ ✦ CUDA ✦ ';
 
 const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
   const root = useRef<HTMLDivElement>(null);
@@ -84,6 +110,13 @@ const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
     e.currentTarget.closest('.lp')?.querySelector(`#${id}`)?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  // The "view" pill follows the pointer over a project card.
+  const track = (e: React.MouseEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
+
   return (
     <div className="lp" ref={root}>
       <header className="lp-bar">
@@ -111,9 +144,24 @@ const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
             <span>Satyansh</span>
             <span>Gaur</span>
           </p>
+          {FLOATS.map((f) => (
+            <figure key={f.cls} className={`lp-float ${f.cls}`} aria-hidden="true">
+              <img src={f.src} alt="" loading="eager" decoding="async" />
+              <figcaption>{f.cap}</figcaption>
+            </figure>
+          ))}
+          <svg className="lp-badge" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <path id="lp-circle" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" />
+            </defs>
+            <text>
+              <textPath href="#lp-circle" textLength="470">{BADGE}</textPath>
+            </text>
+            <circle cx="100" cy="100" r="5" />
+          </svg>
           <PaperHero progress={progress} />
           <p className="lp-cap lp-cap-l" aria-hidden="true">
-            ({FACES[face][0]}) {FACES[face][1]}
+            ({FACES[face][0]}) <i>{FACES[face][1]}</i>
           </p>
           <p className="lp-cap lp-cap-r" aria-hidden="true">
             <span className="lp-arrows">
@@ -129,34 +177,70 @@ const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
       <Marquee />
 
       <main className="lp-main">
-        <section id="record" className="lp-sec lp-reveal">
+        <section id="record" className="lp-sec lp-record lp-reveal">
           <h2><em>(02)</em> Record</h2>
-          <ul className="lp-list">
-            {achievements.map((a, i) => (
-              <li key={a}>
-                <span className="lp-idx">{String(i + 1).padStart(2, '0')}</span>
-                {a}
-              </li>
-            ))}
-          </ul>
+          <div className="lp-split">
+            <ul className="lp-list">
+              {achievements.map((a, i) => (
+                <li key={a}>
+                  <span className="lp-idx">{String(i + 1).padStart(2, '0')}</span>
+                  {a}
+                </li>
+              ))}
+            </ul>
+            <figure className="lp-side">
+              <div className="lp-frame">
+                <img src="/img/vayu.webp" alt="Vayu Watch: live Delhi air-quality dashboard with a health advisory" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>Vayu Watch, the Elastic × Google Cloud Hacknight project</figcaption>
+            </figure>
+          </div>
         </section>
 
-        <section id="work" className="lp-sec lp-reveal">
+        <section id="work" className="lp-sec lp-work lp-reveal">
           <h2><em>(03)</em> Work</h2>
-          <ul className="lp-rows">
-            {mainProjects.map((p) => (
-              <li key={p.name}>
-                <a href={p.href} target="_blank" rel="noopener noreferrer">
-                  <span className="lp-row-title">{p.name}</span>
-                  <span className="lp-row-text">{p.text}</span>
-                  <span className="lp-arrow">↗</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <ol className="lp-cards">
+            {mainProjects.map((p, i) => {
+              const art = ART[p.name];
+              return (
+                <li key={p.name} className={`lp-card${i % 2 ? ' flip' : ''}`}>
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" onMouseMove={track} aria-label={`${p.name} on GitHub`}>
+                    <div className="lp-media">
+                      {art ? (
+                        <>
+                          <div className="lp-frame">
+                            <img src={art.src} alt={art.alt} loading="lazy" decoding="async" />
+                          </div>
+                          {art.extra && (
+                            <div className="lp-frame lp-img2">
+                              <img src={art.extra.src} alt={art.extra.alt} loading="lazy" decoding="async" />
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <div className="lp-frame lp-type" aria-hidden="true">
+                          <code>speech-to-text</code>
+                          <span>↓</span>
+                          <code className="hot">vaad</code>
+                          <span>↓</span>
+                          <code>agent tools</code>
+                        </div>
+                      )}
+                      <span className="lp-view" aria-hidden="true">View ↗</span>
+                    </div>
+                    <div className="lp-copy">
+                      <span className="lp-no">({String(i + 1).padStart(2, '0')})</span>
+                      <h3>{p.name}</h3>
+                      <p>{p.text}</p>
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
         </section>
 
-        <section id="writing" className="lp-sec lp-reveal">
+        <section id="writing" className="lp-sec lp-writing lp-reveal">
           <h2><em>(04)</em> Writing</h2>
           <ul className="lp-rows">
             {blogs.map((b) => (
@@ -196,6 +280,7 @@ const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
       </section>
 
       <footer className="lp-foot lp-reveal">
+        <p className="lp-hello">Say hello</p>
         <a className="lp-mail" href={`mailto:${links.email}`}>{links.email}</a>
         <div className="lp-foot-links">
           <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
