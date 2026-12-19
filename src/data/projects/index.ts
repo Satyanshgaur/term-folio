@@ -72,7 +72,7 @@ export const projects: ProjectData[] = [
       { label: 'Latency', value: '~12ms', description: 'Graph traversal and retrieval' },
       { label: 'Integrity', value: '100%', description: 'SQLite-backed persistence' }
     ],
-    stack: ['React', 'TypeScript', 'SQLite', 'Ollama', 'Custom CUDA Kernels'],
+    stack: ['React', 'TypeScript', 'SQLite', 'Ollama'],
     features: [
       'Local-First Knowledge Extraction: Entity and relationship modeling via local LLMs.',
       'Persistent Memory: Durable SQLite storage that survives process restarts.',

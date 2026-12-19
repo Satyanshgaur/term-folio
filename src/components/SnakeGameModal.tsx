@@ -294,7 +294,7 @@ export const SnakeGameModal: React.FC<SnakeGameModalProps> = ({ onClose }) => {
             {/* Game Over Screen */}
             {isGameOver && (
               <div className="absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 space-y-4 animate-fade-in font-mono text-center">
-                <span className="material-symbols-outlined text-5xl text-[#ff5f57] animate-bounce">
+                <span aria-hidden="true" className="material-symbols-outlined text-5xl text-[#ff5f57] animate-bounce">
                   memory
                 </span>
                 <div>

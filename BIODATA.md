@@ -39,8 +39,8 @@
 ├──────────────────────┬──────────────────────┬───────────────────────────────┤
 │ 01. SYSTEMS & HPC    │ 02. AI INFRA & ML    │ 03. FULL STACK & PLATFORM     │
 ├──────────────────────┼──────────────────────┼───────────────────────────────┤
-│ • Modern C++ (17/20) │ • vLLM & Triton      │ • React 19 & Next.js 15 (App) │
-│ • Rust (Wasm)        │ • TensorRT & CUDA    │ • TypeScript / ESNext         │
+│ • Modern C++ (17/20) │ • PyTorch & PEFT     │ • React 19 & Next.js 15 (App) │
+│ • Rust (Wasm)        │ • llama.cpp & CUDA   │ • TypeScript / ESNext         │
 │ • Linux Kernel Dev   │ • PyTorch & torch.amp│ • FastAPI & Django            │
 │ • Java 11+ (Sockets) │ • Numba JIT & NumPy  │ • PostgreSQL & TimescaleDB    │
 │ • GPU Memory Banking │ • ChromaDB & FAISS   │ • SQLite & PostGIS            │
@@ -53,9 +53,9 @@
 1. **Low-Level & Systems Programming**:
    - Modern C++, Rust, Linux Kernel Internals, POSIX Multithreading, Java Socket Programming (`ServerSocket`, lock-guarded concurrent queues), TCP/IP protocols.
 2. **GPU Computing & HPC**:
-   - CUDA C/C++, Triton, Shared Memory Bank Optimization, Memory Padding, Kernel Fusion, Host-to-Device Latency Minimization, Mixed Precision (`torch.amp`).
+   - CUDA C/C++, Shared Memory Bank Optimization, Memory Padding, Kernel Fusion, Host-to-Device Latency Minimization, Mixed Precision (`torch.amp`).
 3. **AI Infrastructure, Inference & Agentic Systems**:
-   - Multi-Agent Orchestration (`agentfield` SDK), GraphRAG (Knowledge Graph Memory Engines), vLLM, TensorRT-LLM, PyTorch, LoRA Fine-Tuning, FAISS, ChromaDB, SGP4 Orbital Mechanics, XGBoost.
+   - Multi-Agent Orchestration (`agentfield` SDK), GraphRAG (Knowledge Graph Memory Engines), PyTorch, LoRA Fine-Tuning, FAISS, ChromaDB, SGP4 Orbital Mechanics, XGBoost.
 4. **Data Engineering & Geospatial**:
    - PostGIS, TimescaleDB, Dask, xarray, NASA TEMPO Satellite Data Ingestion, Maseng-Bakken Stochastic Rain Fading Models.
 5. **Full Stack & Frontend Architecture**:

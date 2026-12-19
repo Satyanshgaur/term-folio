@@ -19,12 +19,12 @@ const BlogPost: React.FC = () => {
     <div className="pt-32 px-margin-desktop max-w-4xl mx-auto pb-40 font-mono text-text-main/90">
       <div className="flex items-center gap-6 mb-16 uppercase text-[10px] tracking-[0.25em] font-bold">
         <Link to="/minddump" className="text-[#FFDE59] hover:underline flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[16px]">arrow_back</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-[16px]">arrow_back</span>
           Return to Minddump
         </Link>
         <span className="text-white/20">|</span>
         <Link to="/" className="text-syntax-blue hover:underline flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[16px]">terminal</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-[16px]">terminal</span>
           Workspace
         </Link>
       </div>

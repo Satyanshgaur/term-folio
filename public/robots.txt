@@ -1,0 +1,6 @@
+# Content is meant to be read, including by AI agents.
+# If Cloudflare's "Block AI bots" / managed robots.txt is on, it overrides this file at the edge: turn it off.
+User-agent: *
+Allow: /
+
+Sitemap: https://satyansh.indevs.in/sitemap.xml

@@ -7,6 +7,7 @@ import ResumeModal from './ResumeModal';
 import LLMChatModal from './LLMChatModal';
 import ContactModal from './ContactModal';
 import SnakeGameModal from './SnakeGameModal';
+import { keyFacts, cudaEvidence } from '../prerender/facts';
 
 interface StaticViewProps {
   onToggleTerminal?: (val: boolean) => void;
@@ -116,7 +117,7 @@ const StaticView: React.FC<StaticViewProps> = ({ onToggleTerminal }) => {
                   textShadow: '0 2px 8px rgba(0, 0, 0, 0.95), 0 0 16px rgba(255, 222, 89, 0.35)',
                 }}
               >
-                Inference & Systems Engineer // Performance Architect
+                Inference & Systems Engineer
               </p>
             </div>
           </div>
@@ -128,6 +129,24 @@ const StaticView: React.FC<StaticViewProps> = ({ onToggleTerminal }) => {
             {/* Atmospheric ambient glows */}
             <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-[#FFDE59]/[0.025] blur-[120px] rounded-full pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/[0.02] blur-[100px] rounded-full pointer-events-none" />
+
+            {/* Checkable facts */}
+            <ul className="grid gap-3 sm:grid-cols-3 relative z-10">
+              {keyFacts.map((f) => (
+                <li key={f.value} className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-2">
+                  <p className="font-mono text-sm font-bold text-[#FFDE59]">{f.value}</p>
+                  <p className="font-sans text-xs text-[#94a3b8] leading-relaxed">{f.claim}</p>
+                  {f.href && (
+                    <a href={f.href} target="_blank" rel="noopener noreferrer" className="font-mono text-[10px] uppercase tracking-widest text-[#cbd5e1] hover:text-[#FFDE59]">
+                      {f.evidence} ↗
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p className="font-sans text-sm text-[#94a3b8] relative z-10">
+              GPU work: <a href={cudaEvidence.href} target="_blank" rel="noopener noreferrer" className="text-[#f8fafc] underline underline-offset-4 hover:text-[#FFDE59]">PIPEPYE</a>, a C++20/CUDA LP/MILP solver within 4.7× of HiGHS on Netlib.
+            </p>
 
             {/* Main Paragraph */}
             <p 
@@ -180,7 +199,7 @@ const StaticView: React.FC<StaticViewProps> = ({ onToggleTerminal }) => {
                 className="text-[#FFDE59] hover:text-white underline decoration-[#FFDE59]/50 hover:decoration-white underline-offset-4 font-semibold transition-all inline-flex items-center gap-1.5 bg-[#FFDE59]/10 px-3 py-1.5 rounded-lg border border-[#FFDE59]/25 shadow-[0_0_20px_rgba(255,222,89,0.12)] hover:bg-[#FFDE59]/20"
               >
                 <span>satyansh.indevs.in/llms.txt</span>
-                <span className="material-symbols-outlined text-[14px]">arrow_outward</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[14px]">arrow_outward</span>
               </a>
             </div>
           </div>
@@ -212,7 +231,7 @@ const StaticView: React.FC<StaticViewProps> = ({ onToggleTerminal }) => {
               className="inline-flex items-center gap-2 text-xs font-mono text-[#FFDE59] hover:text-white transition-colors uppercase tracking-wider font-semibold cursor-pointer group shrink-0"
             >
               <span>Explore Minddump Journal</span>
-              <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
             </button>
           </div>
 
@@ -268,7 +287,7 @@ const StaticView: React.FC<StaticViewProps> = ({ onToggleTerminal }) => {
                   className="text-xs font-mono text-[#FFDE59] hover:text-white flex items-center gap-1 font-semibold group/link"
                 >
                   <span>Write-up</span>
-                  <span className="material-symbols-outlined text-[14px] group-hover/link:translate-x-0.5 transition-transform">open_in_new</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] group-hover/link:translate-x-0.5 transition-transform">open_in_new</span>
                 </a>
                 <button
                   onClick={() => setIsProjectsOpen(true)}
@@ -327,7 +346,7 @@ const StaticView: React.FC<StaticViewProps> = ({ onToggleTerminal }) => {
                   className="text-xs font-mono text-emerald-300 hover:text-white flex items-center gap-1 font-semibold group/link cursor-pointer"
                 >
                   <span>Post-Mortem</span>
-                  <span className="material-symbols-outlined text-[14px] group-hover/link:translate-x-0.5 transition-transform">arrow_forward</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] group-hover/link:translate-x-0.5 transition-transform">arrow_forward</span>
                 </button>
                 <a
                   href="https://github.com/Satyanshgaur/communeos"
@@ -349,7 +368,7 @@ const StaticView: React.FC<StaticViewProps> = ({ onToggleTerminal }) => {
               <div className="space-y-4 relative z-10">
                 <div className="flex items-center justify-between gap-2">
                   <span className="px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-500/30 text-purple-300 text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[13px]">psychology</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-[13px]">psychology</span>
                     MINDDUMP // GPU
                   </span>
                   <span className="text-[10px] font-mono text-white/40">FEB 2026</span>
@@ -388,7 +407,7 @@ const StaticView: React.FC<StaticViewProps> = ({ onToggleTerminal }) => {
                   className="text-xs font-mono text-purple-300 hover:text-white flex items-center gap-1 font-semibold group/link cursor-pointer"
                 >
                   <span>Read on Minddump</span>
-                  <span className="material-symbols-outlined text-[14px] group-hover/link:translate-x-0.5 transition-transform">arrow_forward</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] group-hover/link:translate-x-0.5 transition-transform">arrow_forward</span>
                 </button>
                 <button
                   onClick={() => navigate('/minddump')}

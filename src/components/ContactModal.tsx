@@ -150,7 +150,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ onClose }) => {
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[18px] text-[#FFDE59]">
+                      <span aria-hidden="true" className="material-symbols-outlined text-[18px] text-[#FFDE59]">
                         {s.icon}
                       </span>
                       <span className="font-mono text-xs font-bold text-white uppercase tracking-wider">
@@ -177,7 +177,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ onClose }) => {
                     className="text-xs font-mono font-bold text-white hover:text-[#FFDE59] flex items-center gap-1 transition-colors"
                   >
                     <span>Open</span>
-                    <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-[14px]">open_in_new</span>
                   </a>
 
                   <button
@@ -185,7 +185,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ onClose }) => {
                     className="text-[11px] font-mono text-white/40 hover:text-white flex items-center gap-1 transition-colors px-2 py-0.5 rounded hover:bg-white/5"
                     title="Copy to clipboard"
                   >
-                    <span className="material-symbols-outlined text-[14px]">
+                    <span aria-hidden="true" className="material-symbols-outlined text-[14px]">
                       {copiedKey === s.id ? 'check' : 'content_copy'}
                     </span>
                     <span>{copiedKey === s.id ? 'Copied!' : 'Copy'}</span>
@@ -198,7 +198,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ onClose }) => {
           {/* Plumbing Easter Egg Banner */}
           <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="material-symbols-outlined text-amber-400 text-2xl">plumbing</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-amber-400 text-2xl">plumbing</span>
               <div>
                 <p className="text-xs font-bold text-amber-300 uppercase font-mono">Emergency Plumbing Hotline</p>
                 <p className="text-[11px] text-amber-200/60 font-light">Affordable rates across NCR. Say tuned for official launch.</p>

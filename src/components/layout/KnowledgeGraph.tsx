@@ -570,14 +570,14 @@ const KnowledgeGraph: React.FC = () => {
               onClick={handleRecenter}
               className="px-3 py-1 bg-white/5 border border-border-glass rounded text-xs text-text-main/70 hover:text-syntax-blue hover:border-syntax-blue/40 transition-all uppercase tracking-widest flex items-center gap-1 font-mono"
             >
-              <span className="material-symbols-outlined text-sm">restart_alt</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-sm">restart_alt</span>
               recenter
             </button>
             <button 
               onClick={() => setIsFullscreen(false)}
               className="px-3 py-1 bg-syntax-blue/20 border border-syntax-blue/40 rounded text-xs text-syntax-blue hover:bg-syntax-blue/30 transition-all uppercase tracking-widest flex items-center gap-1 font-mono font-bold"
             >
-              <span className="material-symbols-outlined text-sm">close</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-sm">close</span>
               Exit Fullscreen [ESC]
             </button>
           </div>
@@ -678,7 +678,7 @@ const KnowledgeGraph: React.FC = () => {
             className="text-[10px] text-text-main/50 hover:text-syntax-blue transition-colors flex items-center gap-1 font-mono hover:underline"
             title="Recenter 3D Viewport"
           >
-            <span className="material-symbols-outlined text-xs">restart_alt</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-xs">restart_alt</span>
             recenter
           </button>
           <button 
@@ -686,7 +686,7 @@ const KnowledgeGraph: React.FC = () => {
             className="text-[10px] text-syntax-blue hover:text-white transition-colors flex items-center gap-1 font-mono hover:underline font-bold flex items-center gap-1"
             title="Expand to Fullscreen 3D Explorer"
           >
-            <span className="material-symbols-outlined text-xs">open_in_full</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-xs">open_in_full</span>
             fullscreen
           </button>
         </div>

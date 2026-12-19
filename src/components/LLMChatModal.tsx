@@ -241,7 +241,7 @@ Try asking specifically about any of these systems!`;
             className="px-5 py-3 bg-[#FFDE59] hover:bg-[#ffe37d] disabled:opacity-30 disabled:hover:bg-[#FFDE59] text-black font-bold rounded-xl transition-all flex items-center justify-center shadow-[0_0_20px_rgba(255,222,89,0.3)] cursor-pointer"
             title="Send"
           >
-            <span className="material-symbols-outlined text-[20px]">send</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[20px]">send</span>
           </button>
         </form>
       </div>

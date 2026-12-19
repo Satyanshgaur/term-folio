@@ -88,7 +88,7 @@ const ProjectsModal: React.FC<ProjectsModalProps> = ({ onClose }) => {
                         onClick={onClose}
                       >
                         <span>Analyze System</span>
-                        <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+                        <span aria-hidden="true" className="material-symbols-outlined text-[14px]">arrow_forward</span>
                       </Link>
                       {project.githubUrl && (
                         <a 
@@ -98,7 +98,7 @@ const ProjectsModal: React.FC<ProjectsModalProps> = ({ onClose }) => {
                           className="text-white/40 hover:text-white transition-colors"
                           title="View Source"
                         >
-                          <span className="material-symbols-outlined text-[18px]">code</span>
+                          <span aria-hidden="true" className="material-symbols-outlined text-[18px]">code</span>
                         </a>
                       )}
                     </div>

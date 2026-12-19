@@ -1,36 +1,20 @@
 import React, { useState } from 'react';
-import EntranceScreen from '../components/EntranceScreen';
 import Terminal from '../components/Terminal/Terminal';
-import StaticView from '../components/StaticView';
+import Landing from '../landing/Landing';
 import WorkstationSidebar from '../components/layout/WorkstationSidebar';
 
 interface HomeProps {
-  onEnter: () => void;
-  hasEntered: boolean;
   isTerminalMode: boolean;
   onToggleTerminal: (val: boolean) => void;
 }
 
-const Home: React.FC<HomeProps> = ({ onEnter, hasEntered, isTerminalMode, onToggleTerminal }) => {
-  const [isExiting, setIsExiting] = useState(false);
+const Home: React.FC<HomeProps> = ({ isTerminalMode, onToggleTerminal }) => {
   const [activeContextId, setActiveContextId] = useState<string | null>(null);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
-  const handleEnter = (isTerminal: boolean) => {
-    setIsExiting(true);
-    onToggleTerminal(isTerminal);
-    setTimeout(() => {
-      onEnter();
-    }, 1000);
-  };
-
   return (
     <div className="w-full h-full flex">
-      {!hasEntered && (
-        <EntranceScreen onEnter={handleEnter} isExiting={isExiting} />
-      )}
-
-      {hasEntered && (
+      {(
         <>
           {/* Mobile Sidebar Toggle Button - Only visible in terminal mode on small screens */}
           {isTerminalMode && (
@@ -39,7 +23,7 @@ const Home: React.FC<HomeProps> = ({ onEnter, hasEntered, isTerminalMode, onTogg
               className="lg:hidden fixed bottom-20 right-6 z-[110] w-12 h-12 rounded-full bg-syntax-blue/20 border border-syntax-blue/40 flex items-center justify-center text-syntax-blue backdrop-blur-xl shadow-lg hover:bg-syntax-blue/30 transition-all active:scale-95"
               title="Toggle System Monitor"
             >
-              <span className="material-symbols-outlined">{isMobileSidebarOpen ? 'close' : 'analytics'}</span>
+              <span aria-hidden="true" className="material-symbols-outlined">{isMobileSidebarOpen ? 'close' : 'analytics'}</span>
             </button>
           )}
 
@@ -49,8 +33,8 @@ const Home: React.FC<HomeProps> = ({ onEnter, hasEntered, isTerminalMode, onTogg
                 <Terminal onActiveContextChange={setActiveContextId} />
               </div>
             ) : (
-              <div id="gui-scroll-container" className="h-full w-full pt-16 overflow-y-auto terminal-scroll">
-                <StaticView onToggleTerminal={onToggleTerminal} />
+              <div className="h-full w-full">
+                <Landing onOpenTerminal={() => onToggleTerminal(true)} />
               </div>
             )}
           </div>

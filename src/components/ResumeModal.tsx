@@ -40,7 +40,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ onClose }) => {
               rel="noopener noreferrer"
               className="px-4 py-1.5 bg-[#FFDE59] text-black hover:bg-white transition-all rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 shadow-[0_0_15px_rgba(255,222,89,0.3)]"
             >
-              <span className="material-symbols-outlined text-[16px]">open_in_new</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px]">open_in_new</span>
               <span>Open Official PDF</span>
             </a>
           </div>
@@ -78,7 +78,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ onClose }) => {
                 className="text-xs font-mono text-[#FFDE59] hover:underline flex items-center gap-1"
               >
                 <span>View Raw PDF Document</span>
-                <span className="material-symbols-outlined text-[14px]">picture_as_pdf</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[14px]">picture_as_pdf</span>
               </a>
             </div>
           </div>
@@ -199,7 +199,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ onClose }) => {
               </div>
               <div className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06]">
                 <span className="text-white/40 block text-[10px] uppercase">Tools & Frameworks</span>
-                <span className="text-white font-medium">CMake, Streamlit, Three.js, vLLM</span>
+                <span className="text-white font-medium">CMake, Streamlit, Three.js</span>
               </div>
             </div>
           </div>
@@ -220,7 +220,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ onClose }) => {
               className="px-4 py-2 bg-white/10 hover:bg-[#FFDE59] text-white hover:text-black font-mono text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 shadow-lg"
             >
               <span>Download Official PDF</span>
-              <span className="material-symbols-outlined text-[16px]">download</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px]">download</span>
             </a>
           </div>
         </div>

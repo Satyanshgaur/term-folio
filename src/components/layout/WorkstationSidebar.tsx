@@ -103,7 +103,7 @@ const WorkstationSidebar: React.FC<WorkstationSidebarProps> = ({ activeContextId
             rel="noopener noreferrer"
             className="text-xs text-syntax-blue font-bold hover:text-white hover:underline flex items-center gap-1 font-mono pt-1 w-fit transition-colors"
           >
-            <span className="material-symbols-outlined text-xs">link</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-xs">link</span>
             github.com/Satyanshgaur/RecalNet
           </a>
         </div>
@@ -123,7 +123,7 @@ const WorkstationSidebar: React.FC<WorkstationSidebarProps> = ({ activeContextId
             rel="noopener noreferrer"
             className="text-xs text-syntax-blue font-bold hover:text-white hover:underline flex items-center gap-1 font-mono pt-1 w-fit transition-colors"
           >
-            <span className="material-symbols-outlined text-xs">database</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-xs">database</span>
             kaggle.com/datasets/...
           </a>
         </div>

@@ -18,7 +18,7 @@ const ProjectDetail: React.FC = () => {
   return (
     <div className="pt-32 px-margin-desktop max-w-5xl mx-auto pb-40 font-mono text-text-main/90">
       <Link to="/" className="text-syntax-blue hover:underline flex items-center gap-2 mb-16 uppercase text-[10px] tracking-[0.3em] font-bold">
-        <span className="material-symbols-outlined text-[18px]">terminal</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-[18px]">terminal</span>
         Return to Workspace
       </Link>
       
@@ -54,7 +54,7 @@ const ProjectDetail: React.FC = () => {
                 <div className="absolute inset-0 grid grid-cols-8 grid-rows-8 opacity-[0.03] pointer-events-none">
                   {[...Array(64)].map((_, i) => <div key={i} className="border border-text-main"></div>)}
                 </div>
-                <span className="material-symbols-outlined text-8xl text-text-main/10 group-hover:text-syntax-blue/20 transition-all scale-110">hub</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-8xl text-text-main/10 group-hover:text-syntax-blue/20 transition-all scale-110">hub</span>
                 <p className="mt-8 text-[11px] uppercase tracking-[0.4em] text-text-main/30 font-bold">[ System_Architecture_Layer ]</p>
               </div>
             )}
@@ -114,11 +114,11 @@ const ProjectDetail: React.FC = () => {
              <div className="flex flex-col gap-4">
                 <a href={project.githubUrl || "#"} className="flex items-center justify-between p-5 bg-white/5 border border-border-glass rounded-xl hover:border-syntax-purple/50 group transition-all backdrop-blur-sm">
                    <span className="text-[11px] font-bold uppercase tracking-[0.3em]">Source_Code</span>
-                   <span className="material-symbols-outlined text-[20px] text-syntax-purple opacity-40 group-hover:opacity-100">code</span>
+                   <span aria-hidden="true" className="material-symbols-outlined text-[20px] text-syntax-purple opacity-40 group-hover:opacity-100">code</span>
                 </a>
                 <a href={project.demoUrl || "#"} className="flex items-center justify-between p-5 bg-white/5 border border-border-glass rounded-xl hover:border-syntax-blue/50 group transition-all backdrop-blur-sm">
                    <span className="text-[11px] font-bold uppercase tracking-[0.3em]">Live_Manifest</span>
-                   <span className="material-symbols-outlined text-[20px] text-syntax-blue opacity-40 group-hover:opacity-100">open_in_new</span>
+                   <span aria-hidden="true" className="material-symbols-outlined text-[20px] text-syntax-blue opacity-40 group-hover:opacity-100">open_in_new</span>
                 </a>
              </div>
           </div>

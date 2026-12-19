@@ -42,7 +42,7 @@ const Minddump: React.FC = () => {
             to="/"
             className="inline-flex items-center gap-2 text-xs font-mono text-[#FFDE59] hover:text-white transition-colors uppercase tracking-widest font-semibold"
           >
-            <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[18px]">arrow_back</span>
             <span>Return to OS // Workspace</span>
           </Link>
 
@@ -57,7 +57,7 @@ const Minddump: React.FC = () => {
               className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-white/80 hover:text-white transition-all flex items-center gap-1.5"
               title="Copy Minddump URL"
             >
-              <span className="material-symbols-outlined text-[15px]">
+              <span aria-hidden="true" className="material-symbols-outlined text-[15px]">
                 {copiedUrl ? "check" : "content_copy"}
               </span>
               <span>{copiedUrl ? "Copied!" : "Copy"}</span>
@@ -119,7 +119,7 @@ const Minddump: React.FC = () => {
 
             {/* Search Input */}
             <div className="relative w-full md:w-72 shrink-0">
-              <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 text-[18px]">
+              <span aria-hidden="true" className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 text-[18px]">
                 search
               </span>
               <input
@@ -210,7 +210,7 @@ const Minddump: React.FC = () => {
               <div className="pt-6 mt-6 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono relative z-10">
                 <span className="text-[#FFDE59] group-hover:translate-x-1 transition-transform flex items-center gap-1 font-semibold">
                   <span>Read Dispatch</span>
-                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[16px]">arrow_forward</span>
                 </span>
                 <span className="text-white/30 group-hover:text-white/60 transition-colors text-[11px]">
                   Ref: {blog.id}
@@ -272,7 +272,7 @@ const Minddump: React.FC = () => {
                   to={`/blog/${activeArticle.id}`}
                   className="px-3 py-1.5 bg-white/5 hover:bg-[#FFDE59] hover:text-black transition-all rounded-lg text-xs font-mono font-bold flex items-center gap-1 border border-white/10 text-white/80"
                 >
-                  <span className="material-symbols-outlined text-[15px]">open_in_new</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[15px]">open_in_new</span>
                   <span>Direct URL</span>
                 </Link>
               </div>

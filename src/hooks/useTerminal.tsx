@@ -128,7 +128,7 @@ export const useTerminal = (onActiveContextChange?: (id: string | null) => void)
                 <div className="space-y-3">
                   <h4 className="text-syntax-purple uppercase text-[10px] font-bold tracking-[0.2em] opacity-60">[ 02. AI_INFRA ]</h4>
                   <div className="flex flex-wrap gap-2">
-                    {['vLLM', 'Triton', 'TensorRT', 'PyTorch', 'Model Quant'].map(s => (
+                    {['PyTorch', 'Hugging Face PEFT', 'llama.cpp', 'Ollama'].map(s => (
                       <span key={s} className="px-2 py-1 bg-white/5 border border-border-glass text-[10px] text-text-main/80 uppercase tracking-tight">{s}</span>
                     ))}
                   </div>
@@ -254,7 +254,7 @@ export const useTerminal = (onActiveContextChange?: (id: string | null) => void)
                       <div className="flex flex-col gap-4">
                          <a href={project.githubUrl || "#"} className="flex items-center justify-between p-4 bg-white/5 border border-border-glass rounded-lg hover:border-syntax-purple/50 group transition-all text-sm font-mono uppercase tracking-widest">
                             Source_Code
-                            <span className="material-symbols-outlined text-[18px] text-syntax-purple">code</span>
+                            <span aria-hidden="true" className="material-symbols-outlined text-[18px] text-syntax-purple">code</span>
                          </a>
                       </div>
                    </div>
@@ -281,7 +281,7 @@ export const useTerminal = (onActiveContextChange?: (id: string | null) => void)
                     <span className="text-[10px] text-syntax-comment opacity-70 tracking-widest">{b.date}</span>
                     <span className="text-sm text-text-main/80 group-hover:text-text-main uppercase tracking-tight">{b.title}</span>
                   </div>
-                  <span className="material-symbols-outlined text-[16px] opacity-0 group-hover:opacity-100 transition-opacity text-syntax-blue">open_in_new</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[16px] opacity-0 group-hover:opacity-100 transition-opacity text-syntax-blue">open_in_new</span>
                 </div>
               ))}
             </div>
@@ -347,7 +347,7 @@ export const useTerminal = (onActiveContextChange?: (id: string | null) => void)
                 content: (
                   <div className="mt-2 p-6 bg-syntax-blue/5 border border-syntax-blue/20 rounded-lg max-w-3xl animate-fade-in">
                     <div className="flex items-center gap-2 mb-4 opacity-40">
-                       <span className="material-symbols-outlined text-[16px]">psychology</span>
+                       <span aria-hidden="true" className="material-symbols-outlined text-[16px]">psychology</span>
                        <span className="text-[9px] uppercase tracking-[0.3em] font-bold">AI_Response_Buffer</span>
                     </div>
                     <p className="text-sm leading-relaxed text-text-main/90">{data.response}</p>
