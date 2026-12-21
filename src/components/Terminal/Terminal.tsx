@@ -19,6 +19,11 @@ const Terminal: React.FC<TerminalProps> = ({ onExit }) => {
 
   return (
     <div className="tm h-full w-full">
+      {onExit && (
+        <button type="button" className="tm-back" onClick={onExit}>
+          <span aria-hidden="true">←</span> Main screen
+        </button>
+      )}
       <div ref={scrollRef} className="h-full overflow-y-auto terminal-scroll px-4 sm:px-8 py-6 pb-24">
         <div className="mx-auto max-w-[120ch]">
           <TerminalHistory history={history} onRun={executeCommand} />
