@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { COMMAND_NAMES } from '../../hooks/useTerminal';
+import { Prompt } from './TerminalHistory';
 
 interface TerminalInputProps {
   onExecute: (command: string) => void;
@@ -6,52 +8,66 @@ interface TerminalInputProps {
 
 const TerminalInput: React.FC<TerminalInputProps> = ({ onExecute }) => {
   const [input, setInput] = useState('');
+  const past = useRef<string[]>([]);
+  const cursor = useRef(-1);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const handleGlobalClick = () => inputRef.current?.focus();
-    window.addEventListener('click', handleGlobalClick);
-    inputRef.current?.focus();
-
-    return () => window.removeEventListener('click', handleGlobalClick);
+    // Clicking anywhere on the terminal focuses the prompt, unless the click was a link or a selection.
+    const focus = (e: MouseEvent) => {
+      if ((e.target as HTMLElement).closest('a, button')) return;
+      if (window.getSelection()?.toString()) return;
+      inputRef.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener('click', focus);
+    inputRef.current?.focus({ preventScroll: true });
+    return () => window.removeEventListener('click', focus);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (input.trim()) {
-      onExecute(input);
-      setInput('');
+    const v = input.trim();
+    if (!v) return;
+    past.current.push(v);
+    cursor.current = past.current.length;
+    onExecute(v);
+    setInput('');
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowUp' && past.current.length) {
+      e.preventDefault();
+      cursor.current = Math.max(0, cursor.current - 1);
+      setInput(past.current[cursor.current]);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      cursor.current = Math.min(past.current.length, cursor.current + 1);
+      setInput(past.current[cursor.current] ?? '');
+    } else if (e.key === 'Tab') {
+      e.preventDefault();
+      const hit = COMMAND_NAMES.filter((c) => c.startsWith(input.toLowerCase()));
+      if (input && !input.includes(' ') && hit.length === 1) setInput(hit[0] + ' ');
+    } else if (e.key === 'l' && e.ctrlKey) {
+      e.preventDefault();
+      onExecute('clear');
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex items-center gap-2 group mt-2">
-      <div className="flex items-center gap-1 shrink-0">
-        <span className="syntax-blue font-bold">satyansh</span>
-        <span className="text-text-main/40">@</span>
-        <span className="syntax-purple font-bold">portfolio</span>
-        <span className="text-text-main/40 mx-1">:</span>
-        <span className="text-text-main/80 font-bold">~</span>
-        <span className="text-text-main/60">$</span>
-      </div>
-      <div className="relative flex-1 flex items-center">
+    <form onSubmit={submit} className="tm-prompt" style={{ marginTop: 10 }}>
+      <Prompt />
+      <div className="tm-input">
         <input
           ref={inputRef}
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          className="w-full bg-transparent border-none outline-none ring-0 p-0 text-text-main font-mono caret-transparent"
+          onKeyDown={onKeyDown}
           spellCheck={false}
           autoComplete="off"
-          autoFocus
+          autoCapitalize="off"
+          aria-label="Terminal command"
         />
-        <div 
-          className="absolute pointer-events-none text-text-main font-mono whitespace-pre"
-          style={{ left: 0 }}
-        >
-          <span className="opacity-0">{input}</span>
-          <span className="cursor-soft"></span>
-        </div>
       </div>
     </form>
   );

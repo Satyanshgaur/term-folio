@@ -24,7 +24,7 @@ const Navigation: React.FC<NavigationProps> = ({ isTerminalMode, onToggleView })
             {isTerminalMode ? 'terminal' : 'visibility'}
           </span>
           <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-text-main/70">
-            {isTerminalMode ? 'workspace.sh' : 'dashboard.gui'}
+            {isTerminalMode ? '~/portfolio' : 'dashboard.gui'}
           </span>
         </Link>
 

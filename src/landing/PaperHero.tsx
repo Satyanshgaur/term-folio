@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { mainProjects, now, links } from '../prerender/facts';
+import { mainProjects, now, links, about } from '../prerender/facts';
 
 const PAPER = '#efece6';
 const INK = '#141414';
@@ -10,12 +10,7 @@ const W = 1024;
 const H = 1440;
 const PAD = 64;
 
-const ABOUT: [string, string][] = [
-  ['WHAT I DO', 'Inference and systems: LLM serving, GPUs, C++ and CUDA, small models on a laptop RTX 3050.'],
-  ['EXPERIENCE', 'AI/ML intern at Cimplifie, building a C++20 retrieval engine. Shipped makaar, an offline handwriting-to-LaTeX app.'],
-  ['KAGGLE', 'Two bronze medals, three published datasets.'],
-  ['COMPETITIONS', 'Winner: Elastic × Google Cloud, Paytm GenAI. Finalist: NASA Space Apps. Amazon ML Challenge 2026.'],
-];
+const ABOUT = about;
 
 type Row = [label: string, text: string];
 

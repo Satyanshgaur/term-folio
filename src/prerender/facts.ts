@@ -194,3 +194,11 @@ export const now = {
     ['Next', 'Onboarding at Xindus in January, in the Founder’s Office on the AI Acceleration team.'],
   ] as [string, string][],
 };
+
+// The first-screen summary: what I do, experience, Kaggle, competitions. Used by the kiosk, the terminal and the AI context.
+export const about: [string, string][] = [
+  ['WHAT I DO', 'Inference and systems: LLM serving, GPUs, C++ and CUDA, small models on a laptop RTX 3050.'],
+  ['EXPERIENCE', 'AI/ML intern at Cimplifie, building a C++20 retrieval engine. Shipped makaar, an offline handwriting-to-LaTeX app.'],
+  ['KAGGLE', 'Two bronze medals, three published datasets.'],
+  ['COMPETITIONS', 'Winner: Elastic × Google Cloud, Paytm GenAI. Finalist: NASA Space Apps. Amazon ML Challenge 2026.'],
+];

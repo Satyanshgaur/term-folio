@@ -12,34 +12,11 @@ interface ChatMessage {
 }
 
 const SUGGESTED_PROMPTS = [
-  "How does CommuneOS work and why did it win Paytm Hackathon?",
-  "Explain RecalNet / GraphMem architecture and VRAM optimizations",
-  "How does Satyansh optimize custom CUDA kernels & memory banking?",
-  "Tell me about the Satellite Link Optimizer and 192x Numba speedup"
+  "What does Satyansh do?",
+  "What did he build at Cimplifie?",
+  "Which competitions has he won?",
+  "What is he doing right now?"
 ];
-
-// Rich local intelligence fallback in case API key is absent in development
-const LOCAL_KNOWLEDGE: Record<string, string> = {
-  communeos: `**CommuneOS** is an AI-powered Community Operations platform that won **🏆 1st Place at the Paytm Hackathon**.
-- **Architecture**: Coordinates 6 specialized cooperating LLM agents (*Identity*, *Discovery*, *Learning*, *Mentor*, *Health*, *Organizer*) orchestrated by a centralized *Memory Agent*.
-- **RAG Pipeline**: Ingests resume/profile PDFs via PyMuPDF (\`fitz\`), stores vector embeddings in ChromaDB, with an automatic offline regex fallback for 30+ developer keyword matchers.
-- **Performance**: Achieves sub-230ms integration test cycles via a mock-override harness with 1-hour TTL output caching.`,
-
-  graphmem: `**GraphMem (RecalNet)** is a local-first graph memory framework for LLMs.
-- **Key Innovation**: Eliminates traditional isolated RAG context boundaries by organizing data into persistent, directed multigraphs with typed, weighted edges.
-- **Hardware Profile**: Optimized for consumer hardware (6GB VRAM footprint tested on RTX 3050 up to H100).
-- **Latency**: Sub-12ms multi-hop graph retrieval with 100% SQLite-backed durability and offline Ollama/CUDA execution.`,
-
-  cuda: `**CUDA & HPC Optimization**:
-- **Shared Memory Banking**: Eliminates 32-thread warp bank serialization through memory padding and stride alignment.
-- **Latency Engineering**: Minimizes host-to-device memory transfers, utilizes kernel fusion, and designs lock-free data structures.
-- **Hardware-Aware Design**: Tailors algorithms directly to GPU cache hierarchies and PCIe lane saturation boundaries.`,
-
-  satellite: `**Satellite Link Optimizer**:
-- **Capability**: Real-time orbital propagation simulator tracking 1,300+ LEO/MEO satellites using SGP4 algorithms (75µs evaluation latency).
-- **Physics Models**: Implements ITU-R atmospheric attenuation and Maseng-Bakken stochastic rain fading.
-- **Performance**: Accelerated 192x using Numba JIT, achieving 275,000 steps/sec throughput.`
-};
 
 const createMessage = (sender: 'user' | 'assistant', text: string): ChatMessage => ({
   id: `${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
@@ -53,7 +30,7 @@ export const LLMChatModal: React.FC<LLMChatModalProps> = ({ onClose }) => {
     {
       id: 'welcome',
       sender: 'assistant',
-      text: "Hello! I am Satyansh's Project Intelligence Assistant. Ask me anything about CommuneOS, GraphMem, CUDA optimization, satellite orbital simulations, or his technical stack.",
+      text: "Hi, I answer questions about Satyansh: his work, projects, competitions and what he is doing now. I only know what is on this site.",
       timestamp: 'SYSTEM'
     }
   ]);
@@ -84,7 +61,6 @@ export const LLMChatModal: React.FC<LLMChatModalProps> = ({ onClose }) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          context: 'communeos',
           question: textToSend
         })
       });
@@ -100,37 +76,15 @@ export const LLMChatModal: React.FC<LLMChatModalProps> = ({ onClose }) => {
           return;
         }
       }
-      throw new Error('Fallback to local intelligence');
-    } catch {
-      // Intelligent local fallback matching query keywords
-      setTimeout(() => {
-        const lower = textToSend.toLowerCase();
-        let reply = "";
-
-        if (lower.includes('commune') || lower.includes('paytm') || lower.includes('hackathon') || lower.includes('agent')) {
-          reply = LOCAL_KNOWLEDGE.communeos;
-        } else if (lower.includes('graph') || lower.includes('recal') || lower.includes('memory') || lower.includes('rag')) {
-          reply = LOCAL_KNOWLEDGE.graphmem;
-        } else if (lower.includes('cuda') || lower.includes('hpc') || lower.includes('kernel') || lower.includes('gpu') || lower.includes('bank')) {
-          reply = LOCAL_KNOWLEDGE.cuda;
-        } else if (lower.includes('satellite') || lower.includes('orbit') || lower.includes('numba') || lower.includes('rain')) {
-          reply = LOCAL_KNOWLEDGE.satellite;
-        } else {
-          reply = `Satyansh specializes in **high-performance AI infrastructure**, low-level **C++/CUDA kernel development**, and distributed agent architectures. Key works include:
-- **CommuneOS** (1st Place Paytm Hackathon winner)
-- **RecalNet / GraphMem** (Local-first GraphRAG memory engine)
-- **Satellite Link Optimizer** (192x Numba JIT orbital simulator)
-- **Orbit Ops** (NASA TEMPO air quality downscaling)
-
-Try asking specifically about any of these systems!`;
-        }
-
-        setMessages((prev) => [
-          ...prev,
-          createMessage('assistant', reply)
-        ]);
-        setIsLoading(false);
-      }, 500);
+      const data = await response.json().catch(() => null);
+      throw new Error(data?.error || `The assistant answered ${response.status}.`);
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : 'The assistant is unavailable.';
+      setMessages((prev) => [
+        ...prev,
+        createMessage('assistant', `${reason} You can also email satyanshgaur0@gmail.com.`)
+      ]);
+      setIsLoading(false);
     }
   };
 
@@ -160,7 +114,7 @@ Try asking specifically about any of these systems!`;
             <div className="flex items-center gap-2 ml-4">
               <span className="w-2 h-2 rounded-full bg-[#FFDE59] animate-pulse shadow-[0_0_8px_#FFDE59]" />
               <span className="font-mono text-xs text-white/50 tracking-wider uppercase font-semibold">
-                NeuralLink.app // Projects AI
+                ask // about Satyansh
               </span>
             </div>
           </div>
@@ -179,7 +133,7 @@ Try asking specifically about any of these systems!`;
             >
               <div className="flex items-center gap-2 mb-1 px-1">
                 <span className="font-mono text-[10px] uppercase text-white/30 tracking-wider">
-                  {msg.sender === 'user' ? 'You' : 'Satyansh Neural Link'}
+                  {msg.sender === 'user' ? 'You' : 'Assistant'}
                 </span>
                 <span className="font-mono text-[9px] text-white/20">{msg.timestamp}</span>
               </div>
@@ -232,7 +186,7 @@ Try asking specifically about any of these systems!`;
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask about CommuneOS, CUDA kernels, RecalNet, or systems..."
+            placeholder="Ask about his work, projects or competitions..."
             className="flex-1 bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#FFDE59]/50 focus:bg-white/[0.07] transition-all font-sans"
           />
           <button
