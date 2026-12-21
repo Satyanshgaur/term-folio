@@ -77,7 +77,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           'Content-Type': 'application/json',
         },
         // One user message, no system role: some free models reject system/developer instructions.
-        body: JSON.stringify({ ...(group.length > 1 ? { models: group } : { model }), messages: [{ role: 'user', content: prompt(question) }], max_tokens: 1500, temperature: 0.2, reasoning: { effort: 'low', exclude: true } }),
+        body: JSON.stringify({ ...(group.length > 1 ? { models: group } : { model }), messages: [{ role: 'user', content: prompt(question) }], max_tokens: 1200, temperature: 0.2, reasoning: { effort: 'minimal', exclude: true } }),
         signal: AbortSignal.timeout(15_000),
       });
       const data = (await r.json().catch(() => ({}))) as Upstream;
