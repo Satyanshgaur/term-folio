@@ -9,8 +9,8 @@ const CONTEXT = "SATYANSH GAUR\nComputer science undergraduate, B.Tech, Computer
 // models share Google's pool). Each entry is ONE request; OpenRouter tries the models in it in order,
 // so the daily free-request cap is spent once per entry, not once per model. `models` allows at most 3.
 const ATTEMPTS: string[][] = [
-  ['google/gemma-4-31b-it:free', 'prime-intellect/intellect-4:free', 'recursive/flint-v1.1:free'],
-  ['nvidia/nemotron-3.5-lightning:free', 'z-ai/glm-5.3:free', 'google/gemma-4-26b-a4b-it:free'],
+  ['google/gemma-4-31b-it:free', 'scaledown/toolcall-fast:free', 'recursive/flint-v1.1:free'],
+  ['nvidia/nemotron-3.5-lightning:free', 'prime-intellect/intellect-4:free', 'z-ai/glm-5.3:free'],
   ['openrouter/free'],
 ];
 
@@ -78,9 +78,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         },
         // One user message, no system role: some free models reject system/developer instructions.
         body: JSON.stringify({ ...(group.length > 1 ? { models: group } : { model }), messages: [{ role: 'user', content: prompt(question) }], max_tokens: 1200, temperature: 0.2, reasoning: { effort: 'minimal', exclude: true } }),
-        signal: AbortSignal.timeout(15_000),
+        signal: AbortSignal.timeout(40_000),
       });
-      const data = (await r.json().catch(() => ({}))) as Upstream;
+      const data = (await r.json()) as Upstream;
       if (r.status === 401) {
         console.error('ask: OpenRouter rejected the key', data.error?.message);
         return res.status(503).json({ error: 'The AI key was rejected by OpenRouter (invalid or revoked).' });
