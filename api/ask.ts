@@ -28,7 +28,7 @@ function prompt(question: string): string {
   return `You answer questions about Satyansh Gaur on his portfolio site. Use only the CONTEXT below.
 
 Rules:
-- Answer in plain text, no markdown, at most 4 short sentences.
+- Answer in plain text, no markdown, at most 4 short sentences. Think briefly.
 - If the context does not say, reply that you don't know and suggest emailing ${'satyanshgaur0@gmail.com'}.
 - Don't invent numbers, employers, dates or links. Never give a phone number or home address.
 - If the question is unrelated to Satyansh, his work or this site, say you only answer questions about him.
@@ -76,7 +76,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           'Content-Type': 'application/json',
         },
         // One user message, no system role: some free models reject system/developer instructions.
-        body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt(question) }], max_tokens: 400, temperature: 0.2 }),
+        body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt(question) }], max_tokens: 1500, temperature: 0.2, reasoning: { effort: 'low', exclude: true } }),
         signal: AbortSignal.timeout(15_000),
       });
       const data = (await r.json().catch(() => ({}))) as Upstream;
