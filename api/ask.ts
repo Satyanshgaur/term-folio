@@ -62,7 +62,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   let lastError = 'No model answered.';
-  let lastStatus = 502;
+  let lastStatus = 503;
   for (const model of MODELS) {
     try {
       const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
@@ -84,8 +84,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
       const text = data.choices?.[0]?.message?.content?.trim();
       if (r.ok && text) return res.status(200).json({ response: text, model });
-      lastStatus = r.status === 429 ? 429 : 502;
-      lastError = r.status === 429 ? 'The free AI models are rate limited right now. Try again shortly.' : data.error?.message || `${model} returned no text.`;
+      // Never answer 502/504: Cloudflare replaces those with its own bare error page and hides the message.
+      lastStatus = r.status === 429 ? 429 : 503;
+      lastError = r.status === 429
+        ? 'The free AI models are rate limited right now. Try again shortly.'
+        : `AI provider said (${r.status}): ${(data.error?.message || 'no text returned').slice(0, 200)}`;
       console.error(`ask: ${model} -> ${r.status}`, data.error?.message ?? '(empty)');
     } catch (e) {
       lastError = 'The AI provider timed out.';
