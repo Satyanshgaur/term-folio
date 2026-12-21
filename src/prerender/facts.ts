@@ -191,6 +191,6 @@ export const now = {
   updated: 'Dec 2026',
   items: [
     ['This month', 'Exams in December.'],
-    ['Next', 'Onboarding at Xindus in January.'],
+    ['Next', 'Onboarding at Xindus in January, in the Founder’s Office on the AI Acceleration team.'],
   ] as [string, string][],
 };

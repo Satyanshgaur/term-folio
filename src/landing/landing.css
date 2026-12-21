@@ -269,7 +269,7 @@
 .lp-now dl { margin: 0; border-top: 1.5px solid var(--lp-ink); }
 .lp-now dl > div { display: grid; grid-template-columns: minmax(140px, 0.5fr) 2fr; gap: 20px; align-items: baseline; padding: 22px 0; border-bottom: 1.5px solid var(--lp-ink); }
 .lp-now dt { font: 400 13px var(--lp-mono); text-transform: uppercase; }
-.lp-now dd { margin: 0; font-size: clamp(30px, 5vw, 76px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+.lp-now dd { margin: 0; font-size: clamp(28px, 4.2vw, 64px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; }
 @media (max-width: 760px) { .lp-now dl > div { grid-template-columns: 1fr; gap: 6px; } }
 
 /* projects index */
