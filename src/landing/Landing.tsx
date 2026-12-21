@@ -145,7 +145,7 @@ const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
 
       <section id="top" className="lp-stage" ref={stage}>
         <div className="lp-sticky">
-          <h1 className="lp-sr">Satyansh Gaur — Inference &amp; Systems Engineer</h1>
+          <h1 className="lp-sr">Satyansh Gaur — LLM Inference &amp; Systems Engineer (CUDA, C++)</h1>
           <p className="lp-giant" aria-hidden="true">
             <span>Satyansh</span>
             <span>Gaur</span>
@@ -317,6 +317,7 @@ const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
           <a href={links.x} target="_blank" rel="noopener noreferrer">X</a>
           <a href={links.kaggle} target="_blank" rel="noopener noreferrer">Kaggle</a>
           <a href={links.codeberg} target="_blank" rel="noopener noreferrer">Codeberg</a>
+          <Link to="/about">About</Link>
           <button type="button" onClick={() => setChat(true)}>Ask the AI</button>
           <button type="button" onClick={() => setSnake(true)}>Snake</button>
         </div>

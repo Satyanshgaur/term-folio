@@ -202,3 +202,43 @@ export const about: [string, string][] = [
   ['KAGGLE', 'Two bronze medals, three published datasets.'],
   ['COMPETITIONS', 'Winner: Elastic × Google Cloud, Paytm GenAI. Finalist: NASA Space Apps. Amazon ML Challenge 2026.'],
 ];
+
+// One canonical identity, reused word for word on the site, in JSON-LD, llms.txt and the AI context.
+// Answer engines verify a person by cross-source consistency, so keep GitHub/LinkedIn/Kaggle bios in step with this.
+export const IDENTITY = {
+  name: 'Satyansh Gaur',
+  headline: 'LLM Inference & Systems Engineer (CUDA, C++)',
+  location: 'New Delhi, India',
+  definition:
+    'Satyansh Gaur is a computer science undergraduate in New Delhi, India (GGSIPU, class of 2028) who builds LLM inference and systems software: a GPU-accelerated C++/CUDA optimization solver, an offline handwriting-to-LaTeX OCR app, Hindi/Hinglish tool-call tooling for small models, and PEFT fine-tuning benchmarks.',
+  knowsAbout: [
+    'LLM inference',
+    'CUDA',
+    'C++',
+    'GPU programming',
+    'Rust',
+    'Python',
+    'PyTorch',
+    'Parameter-efficient fine-tuning (LoRA)',
+    'Optical character recognition',
+    'Optimization solvers',
+    'Retrieval-augmented generation',
+  ],
+  // Names are not unique; say which Satyansh Gaur this is.
+  notToBeConfused:
+    'Not to be confused with other people named Satyansh Gaur. This Satyansh Gaur is the New Delhi computer science student behind github.com/Satyanshgaur, kaggle.com/satyanshgaur1 and x.com/ogodzee, with this site as his canonical profile.',
+};
+
+export const faq: [string, string][] = [
+  ['Who is Satyansh Gaur?', IDENTITY.definition],
+  ['What does Satyansh Gaur work on?', about[0][1]],
+  [
+    'What has Satyansh Gaur built?',
+    mainProjects.map((p) => p.name).join(', ') + '. Each links to its public repository on GitHub from the Work section.',
+  ],
+  ['Which competitions has Satyansh Gaur won?', about[3][1]],
+  ['What has Satyansh Gaur done professionally?', about[1][1]],
+  ['What is Satyansh Gaur doing now?', now.items.map(([k, v]) => `${k}: ${v}`).join(' ') + ` (updated ${now.updated})`],
+  ['How can I contact Satyansh Gaur?', `Email ${links.email}. GitHub: ${links.github}. LinkedIn: ${links.linkedin}. Resume: ${links.resume}.`],
+  ['Is this the same Satyansh Gaur as someone else?', IDENTITY.notToBeConfused],
+];

@@ -292,3 +292,15 @@
 .lp-live { position: relative; z-index: 1; border-bottom: 1px solid currentColor; }
 .lp-bar.solid { mix-blend-mode: normal; color: var(--lp-ink); }
 @media (max-width: 760px) { .lp-sub .lp-bar { mix-blend-mode: normal; color: var(--lp-ink); background: var(--lp-page); padding-block: 14px; } }
+
+/* about page */
+.lp-facts-list, .lp-faq { margin: clamp(24px, 4vw, 48px) 0 0; border-top: 1px solid var(--lp-line); }
+.lp-facts-list > div { display: grid; grid-template-columns: 160px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--lp-line); }
+.lp-facts-list dt { font: 400 13px var(--lp-mono); color: var(--lp-ink-2); text-transform: uppercase; padding-top: 4px; }
+.lp-facts-list dd, .lp-faq dd { margin: 0; font-size: 17px; line-height: 1.5; }
+.lp-facts-list a { border-bottom: 1px solid var(--lp-line); }
+.lp-q-h { margin: clamp(48px, 7vw, 96px) 0 0; font: 800 clamp(40px, 8vw, 110px)/0.9 var(--lp-sans); letter-spacing: -0.05em; text-transform: uppercase; }
+.lp-faq > div { padding: 18px 0; border-bottom: 1px solid var(--lp-line); }
+.lp-faq dt { font: 600 clamp(20px, 2.4vw, 30px)/1.15 var(--lp-sans); letter-spacing: -0.03em; margin-bottom: 8px; }
+.lp-faq dd { color: var(--lp-ink-2); max-width: 70ch; }
+@media (max-width: 760px) { .lp-facts-list > div { grid-template-columns: 1fr; gap: 4px; } }

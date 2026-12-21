@@ -1,6 +1,35 @@
-# Content is meant to be read, including by AI agents.
-# If Cloudflare's "Block AI bots" / managed robots.txt is on, it overrides this file at the edge: turn it off.
+# Satyansh Gaur: a public profile meant to be found and cited, by search engines, AI answer engines and recruiter agents.
+# Everything is allowed on purpose. (If this file is not what you see at /robots.txt, Cloudflare's managed
+# robots.txt is overriding it at the edge; see SEO-AEO-PLAN.md, step 1.)
+
 User-agent: *
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+# Search and retrieval crawlers
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: DuckDuckBot
+User-agent: meta-webindexer
+User-agent: YouBot
+User-agent: Amazonbot
+Allow: /
+
+# Crawlers that feed model training, so the models know who Satyansh Gaur is without searching
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: CCBot
+User-agent: cohere-ai
 Allow: /
 
 Sitemap: https://satyansh.indevs.in/sitemap.xml

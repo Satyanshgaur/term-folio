@@ -1,0 +1,77 @@
+# SEO + AEO plan: be the person recruiters and recruiter agents find
+
+Written 2026-12-21 from four research passes plus a live audit of satyansh.indevs.in.
+Sourcing is uneven: items marked **(verified)** were checked against official docs or my own tests; **(unverified)** is
+practitioner consensus or inference. Nothing here promises a ranking. It removes blockers and makes the facts easy to find, verify and quote.
+
+## 0. The one thing that matters most
+
+Cloudflare was blocking the AI crawlers. Measured on the live site:
+
+| Crawler | Before | Needed |
+|---|---|---|
+| GPTBot, ClaudeBot, PerplexityBot | **403** | 200 |
+| OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Perplexity-User, Googlebot, Bingbot, Applebot | 200 | 200 |
+| robots.txt | Cloudflare's managed file (about 30 AI bots `Disallow: /`, `ai-train=no`) overrides ours | our file |
+
+`satyansh.indevs.in` is delegated to **your own** Cloudflare account (nameservers `ariadne`/`kyree`), so you can fix it (step 1).
+Re-run `scripts/check-crawlers.sh` after every change; it prints the status for each crawler.
+
+## 1. Your actions (accounts only you can touch), in order
+
+1. **Cloudflare** (dash.cloudflare.com, zone `satyansh.indevs.in`). Menu names move around; look for these:
+   - Security → Settings (or Bots) → **Block AI bots** / **AI Crawl Control**: set to *Do not block* / allow. Set the **Search** and **Agent** policies to Allow. Set **Training** to Allow too if you want models to know you without searching (recommended for a job-seeking profile; tradeoff: public content may train models).
+   - **Manage your robots.txt** / **Managed robots.txt**: switch **off**, or the managed block keeps prepending to our file **(verified, Cloudflare docs)**.
+   - Check Security → WAF / Bot Fight Mode / Super Bot Fight Mode has no rule challenging crawlers.
+   - Optional: *Speed → Optimization → Markdown for Agents* (beta) serves clean markdown to agents that ask for it.
+   - Verify: `bash scripts/check-crawlers.sh` (all 200, and "our own file (good)"). OpenAI and Perplexity re-read robots.txt within about 24 hours.
+2. **Google Search Console**: add `https://satyansh.indevs.in/` as a URL-prefix property (or DNS TXT on the zone), submit `sitemap.xml`, then URL Inspection → *Request indexing* for `/`, `/about`, `/projects`. Later, claim your knowledge panel if one appears (you cannot request one; Google builds it from the open web, a student with no press may not get one soon).
+3. **Bing Webmaster Tools** (bing.com/webmasters): import the site from Search Console, submit the sitemap. Bing feeds Copilot and, in part, ChatGPT search, and has an **AI Performance** report (citations in Copilot/Bing AI, public preview since Feb 2026) **(verified)**. IndexNow pings are already wired into the production build.
+4. **One identical bio everywhere**: answer engines verify a person by cross-source consistency. Use this one line on GitHub, LinkedIn, Kaggle, Hugging Face, X, dev.to, and put `https://satyansh.indevs.in` in every website field:
+   > Satyansh Gaur: CS undergrad (GGSIPU '28), New Delhi. LLM inference & systems: C++/CUDA, Rust, PEFT. Kaggle 2x bronze, 2x hackathon winner.
+5. **GitHub profile bio** (currently "I'm interested in how LLM's run on different hardware", which matches no recruiter query): paste the line above (limit 160 chars: trim "2x hackathon winner" if needed). Keep Name = Satyansh Gaur, Location = New Delhi, Website = the site.
+6. **Run `bash scripts/github-seo.sh`** after reading it. It sets keyword descriptions + topics on 7 repos. Today 6 flagship repos have **no topics**, and GitHub search and recruiter tools read name, description and topics first **(verified, GitHub docs)**. Also add a license to PIPEPYE and PEFT-Benchmarking (they have none; a missing license makes some recruiters and companies skip a repo).
+7. **LinkedIn** (recruiters' AI search turns headline, skills and About into filters **(verified, LinkedIn docs)**):
+   - Headline: `LLM Inference & Systems | C++/CUDA, Rust, PEFT | CS UG '28 (GGSIPU) | Kaggle 2x Bronze | 2x Hackathon Winner`
+   - About, first two lines (the preview): the bio sentence above plus "Built: PIPEPYE (GPU LP/MILP solver), makaar (offline handwriting-to-LaTeX, 1.5k+ downloads), vaad, PEFT benchmarks." Then links to the site, GitHub, resume.
+   - Skills: add 30+, pin CUDA, C++, PyTorch. Location New Delhi. Featured: site, PIPEPYE, makaar, one write-up. Open to Work: **recruiter-only** visibility (LinkedIn help doc) unless you want the public banner.
+8. **Hugging Face** (profile + a dataset/model card for PEFT-Benchmarking results) and **Kaggle** (bio, link site) for ML recruiters. **dev.to / Hashnode**: cross-post the 5 posts with `canonical_url` pointing at the site's `/minddump/...` URLs.
+9. **Use the work as search bait**, once each: Show HN for PIPEPYE or makaar with the benchmark table; r/LocalLLaMA / r/CUDA posts with numbers; the monthly HN "Who wants to be hired" thread. The strongest signal for inference roles is merged PRs to llama.cpp, vLLM, SGLang or similar (start with docs and benchmark fixes) **(unverified, but consistent across sources)**.
+10. **Citable artifacts**: CITATION.cff plus Zenodo DOIs (connect GitHub to Zenodo) for PIPEPYE and the PEFT benchmarks; an ORCID. A technical report on Zenodo is easier than arXiv (arXiv first submission needs an endorsement).
+
+## 2. Already shipped in the repo (this change)
+
+- **Entity-first pages**: home `<h1>`/title "Satyansh Gaur: LLM Inference & Systems Engineer (CUDA, C++)", a one-sentence definition, a "not to be confused with other people named Satyansh Gaur" line, a Q&A block, and a dedicated `/about` page.
+- **Structured data**: `Person` with a stable `@id`, `knowsAbout`, `sameAs`, `disambiguatingDescription`; `ProfilePage` (with `dateModified`) on `/` and `/about`; `FAQPage` on `/about`; `WebSite`; `CollectionPage`/`ItemList` of `SoftwareSourceCode` on `/projects`; `BlogPosting` on posts; `rel="me"` links to your profiles.
+- **AI-readable files**, all generated from one data source so they cannot drift: `/llms.txt` (summary, facts, key work, Q&A, pages), `/llms-full.txt` (plus all five posts in full), `/about.md` (markdown mirror), `/profile.json`, `/resume.json` (JSON Resume), linked from `<head>`.
+  Honest note on llms.txt: Ahrefs found 97% of such files got zero requests and a 300k-domain study found no citation lift **(verified, secondary)**. It is cheap and kept, but the real wins are sections 0 and 1.
+- **robots.txt** allowing every search, retrieval and training crawler by name (only effective once step 1 is done).
+- **Sitemap** with truthful `lastmod` (last content commit, post dates for posts; Google ignores a lastmod that always changes).
+- **IndexNow** ping on each production deploy (Bing and partners; Google does not support it).
+- **Titles and descriptions** with the target keywords; canonical on every route; one `<h1>` per page.
+
+## 3. Domain: the biggest structural decision
+
+`indevs.in` is a free namespace run by a third party (Stackryze). Google does not penalise new TLDs **(verified)**, but you are building your name's authority on a domain you do not own and the host can change terms. Strongly consider `satyanshgaur.com` or `.dev` (about the cost of a coffee a year): make it canonical, 301 every old URL page-to-page and keep the redirects 180+ days, add both properties to Search Console, update every profile link and the `SITE` constant in `src/prerender/facts.ts`. Do it before you put effort into backlinks.
+
+## 4. Measure (monthly, 15 minutes)
+
+Run these prompts in ChatGPT, Perplexity, Gemini, Claude and Copilot and note: named? cited? correct?
+1. Who is Satyansh Gaur?
+2. Satyansh Gaur New Delhi CUDA
+3. Find early-career engineers who write CUDA kernels or GPU solvers, India or remote
+4. Who built an offline handwriting to LaTeX app called makaar?
+5. Students with LLM inference or small-model projects, class of 2028, India
+6. Hackathon winners Elastic Google Cloud Hacknight Delhi 2026
+7. Who benchmarked LoRA vs prefix tuning on MRPC with seed variance?
+8. Candidate for an LLM inference internship, New Delhi
+9. Who wrote "Why LoRA collapsed on MRPC"?
+10. Satyansh Gaur resume
+
+Plus: Bing Webmaster AI Performance report, Search Console performance (queries containing your name), and `scripts/check-crawlers.sh`.
+
+## 5. Do not
+
+- Buy links, fake reviews or keyword-stuff: it is detectable and it poisons the one asset you are building (a consistent, checkable identity).
+- Create a Wikidata/Wikipedia entry: a student without independent coverage fails notability and it would be deleted **(unverified)**.
+- Claim anything on the site, LinkedIn or GitHub that the evidence does not support. Recruiter agents cross-check sources, and the site's claims are already written to be checkable.

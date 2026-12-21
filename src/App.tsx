@@ -5,6 +5,7 @@ import ProjectDetail from './pages/ProjectDetail';
 import BlogPost from './pages/BlogPost';
 import Minddump from './pages/Minddump';
 import AllProjects from './pages/AllProjects';
+import About from './pages/About';
 import { useDocumentMeta } from './hooks/useDocumentMeta';
 import Navigation from './components/layout/Navigation';
 import CustomCursor from './components/layout/CustomCursor';
@@ -15,7 +16,7 @@ function AppContent() {
   useDocumentMeta();
     const [isTerminalMode, setIsTerminalMode] = useState(false);
   // The GUI home page brings its own header and scene.
-  const isGuiHome = (location.pathname === '/' && !isTerminalMode) || location.pathname === '/projects';
+  const isGuiHome = (location.pathname === '/' && !isTerminalMode) || location.pathname === '/projects' || location.pathname === '/about';
 
   return (
     <div className="min-h-screen bg-bg-deep text-text-main selection:bg-syntax-blue/30 font-mono relative overflow-x-hidden overflow-y-auto terminal-scroll">
@@ -51,6 +52,7 @@ function AppContent() {
             } 
           />
           <Route path="/projects" element={<AllProjects />} />
+          <Route path="/about" element={<About />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
           <Route path="/blog" element={<Navigate to="/minddump" replace />} />
           <Route path="/blog/:id" element={<BlogPost />} />
