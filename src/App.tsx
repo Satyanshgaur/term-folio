@@ -22,10 +22,14 @@ function AppContent() {
       {/* 3D Interactive Three.js Constellation Background */}
       {!isGuiHome && <ThreeConstellationBackground />}
 
-      {/* Dynamic Background Glow */}
-      <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-syntax-blue/5 blur-[120px] rounded-full pointer-events-none"></div>
-      <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-syntax-purple/5 blur-[100px] rounded-full pointer-events-none"></div>
-      
+      {/* Dynamic Background Glow, clipped so it can't add a second scroll area */}
+      {!isGuiHome && (
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-syntax-blue/5 blur-[120px] rounded-full"></div>
+          <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-syntax-purple/5 blur-[100px] rounded-full"></div>
+        </div>
+      )}
+
       {!isGuiHome && <CustomCursor />}
       
       {!isGuiHome && <div className="fixed top-0 w-full z-[100]">
