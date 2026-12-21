@@ -19,7 +19,7 @@ const hits = new Map<string, { count: number; since: number }>();
 
 interface Upstream {
   choices?: { message?: { content?: string | null } }[];
-  error?: { message?: string };
+  error?: { message?: string; metadata?: { raw?: unknown; provider_name?: string } };
 }
 
 function prompt(question: string): string {
@@ -61,8 +61,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(503).json({ error: 'The AI is not configured on this server (no API key).' });
   }
 
-  let lastError = 'No model answered.';
   let lastStatus = 503;
+  const tried: string[] = [];
   for (const model of MODELS) {
     try {
       const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
@@ -78,7 +78,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         signal: AbortSignal.timeout(25_000),
       });
       const data = (await r.json().catch(() => ({}))) as Upstream;
-      if (r.status === 401 || r.status === 403) {
+      if (r.status === 401) {
         console.error('ask: OpenRouter rejected the key', data.error?.message);
         return res.status(503).json({ error: 'The AI key was rejected by OpenRouter (invalid or revoked).' });
       }
@@ -86,14 +86,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       if (r.ok && text) return res.status(200).json({ response: text, model });
       // Never answer 502/504: Cloudflare replaces those with its own bare error page and hides the message.
       lastStatus = r.status === 429 ? 429 : 503;
-      lastError = r.status === 429
-        ? 'The free AI models are rate limited right now. Try again shortly.'
-        : `AI provider said (${r.status}): ${(data.error?.message || 'no text returned').slice(0, 200)}`;
-      console.error(`ask: ${model} -> ${r.status}`, data.error?.message ?? '(empty)');
+      const raw = data.error?.metadata?.raw;
+      const detail = (typeof raw === 'string' ? raw : raw ? JSON.stringify(raw) : data.error?.message) || 'no text returned';
+      tried.push(`${model.split('/')[1]} ${r.status}: ${detail.slice(0, 140)}`);
+      console.error(`ask: ${model} -> ${r.status}`, JSON.stringify(data.error ?? '(empty)'));
     } catch (e) {
-      lastError = 'The AI provider timed out.';
+      tried.push(`${model.split('/')[1]}: timed out`);
       console.error(`ask: ${model} failed`, e);
     }
   }
-  return res.status(lastStatus).json({ error: lastError });
+  const message = lastStatus === 429
+    ? 'The free AI models are rate limited right now. Try again shortly.'
+    : `All AI models failed. ${tried.join(' | ')}`;
+  return res.status(lastStatus).json({ error: message });
 }
