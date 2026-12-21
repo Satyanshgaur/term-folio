@@ -19,12 +19,11 @@ Re-run `scripts/check-crawlers.sh` after every change; it prints the status for 
 
 ## 1. Your actions (accounts only you can touch), in order
 
-1. **Cloudflare** (dash.cloudflare.com, zone `satyansh.indevs.in`). Menu names move around; look for these:
-   - Security → Settings (or Bots) → **Block AI bots** / **AI Crawl Control**: set to *Do not block* / allow. Set the **Search** and **Agent** policies to Allow. Set **Training** to Allow too if you want models to know you without searching (recommended for a job-seeking profile; tradeoff: public content may train models).
-   - **Manage your robots.txt** / **Managed robots.txt**: switch **off**, or the managed block keeps prepending to our file **(verified, Cloudflare docs)**.
-   - Check Security → WAF / Bot Fight Mode / Super Bot Fight Mode has no rule challenging crawlers.
-   - Optional: *Speed → Optimization → Markdown for Agents* (beta) serves clean markdown to agents that ask for it.
-   - Verify: `bash scripts/check-crawlers.sh` (all 200, and "our own file (good)"). OpenAI and Perplexity re-read robots.txt within about 24 hours.
+1. **Cloudflare** (dash.cloudflare.com, zone `satyansh.indevs.in`). Everything below was checked against Cloudflare's docs and the live site on 2026-12-21; see section 6 for the full settings table.
+   - **Security → Settings**, filter *Bot traffic* → **AI Crawler and Agent access policies**: set **Search**, **Agent** and **Training** all to *Allow (do not block)*. The managed robots.txt is only prepended when at least one policy is Block/Disallow, so with all three on Allow your own robots.txt is served unchanged **(verified, Cloudflare docs)**. Allow Training too if you want models to know you without searching; the tradeoff is that public content may train models.
+   - Same page: leave *Personal Agents* on Allow (Cloudflare recommends it).
+   - **Security → Settings**, filter *Client-side abuse* → **Email Address Obfuscation: Off.** Today Cloudflare rewrites your email in the HTML to `[email protected]` plus a JS decoder, so crawlers and agents without JS cannot read it **(verified: live HTML contains `data-cfemail`)**.
+   - Verify: `bash scripts/check-crawlers.sh` (all 200, "our own file (good)"), and `curl -s https://satyansh.indevs.in/ | grep -c email-protection` should print 0.
 2. **Google Search Console**: add `https://satyansh.indevs.in/` as a URL-prefix property (or DNS TXT on the zone), submit `sitemap.xml`, then URL Inspection → *Request indexing* for `/`, `/about`, `/projects`. Later, claim your knowledge panel if one appears (you cannot request one; Google builds it from the open web, a student with no press may not get one soon).
 3. **Bing Webmaster Tools** (bing.com/webmasters): import the site from Search Console, submit the sitemap. Bing feeds Copilot and, in part, ChatGPT search, and has an **AI Performance** report (citations in Copilot/Bing AI, public preview since Feb 2026) **(verified)**. IndexNow pings are already wired into the production build.
 4. **One identical bio everywhere**: answer engines verify a person by cross-source consistency. Use this one line on GitHub, LinkedIn, Kaggle, Hugging Face, X, dev.to, and put `https://satyansh.indevs.in` in every website field:
@@ -75,3 +74,29 @@ Plus: Bing Webmaster AI Performance report, Search Console performance (queries 
 - Buy links, fake reviews or keyword-stuff: it is detectable and it poisons the one asset you are building (a consistent, checkable identity).
 - Create a Wikidata/Wikipedia entry: a student without independent coverage fails notability and it would be deleted **(unverified)**.
 - Claim anything on the site, LinkedIn or GitHub that the evidence does not support. Recruiter agents cross-check sources, and the site's claims are already written to be checkable.
+
+## 6. Every Cloudflare setting worth touching (researched 2026-12-21)
+
+Evidence: **V** = verified in Cloudflare docs and/or by testing the live site; **U** = from general knowledge, not checked.
+
+| # | Setting (dashboard) | Do | Why / evidence |
+|---|---|---|---|
+| 1 | Security → Settings → AI Crawler and Agent access policies | Search, Agent, Training = **Allow** | GPTBot/ClaudeBot/PerplexityBot return 403 today; managed robots.txt overrides ours. **V** |
+| 2 | Same page → Bot Preference Sync | Leave on; harmless once all policies Allow | Only prepends when something is Block/Disallow. **V** |
+| 3 | Security → Settings → Client-side abuse → **Email Address Obfuscation** | **Off** | Hides your email from every non-JS crawler and agent. **V** (live HTML) |
+| 4 | Security → Settings → **Browser integrity check** | Off (or a skip rule) | Python's default `urllib` UA gets `error code: 1010` / 403. Cloudflare says to fix by sending a descriptive UA, but you cannot control third-party agents. Low risk on a static portfolio. **V** |
+| 5 | Security → Settings → **Bot fight mode** | Off, or at least confirm it is not challenging agents | It issues CPU-heavy challenges and cannot be bypassed with WAF skip rules. Tests with curl/python-requests/Go/node fetch all returned 200, so it is not blocking those today. **V** |
+| 6 | Security → Settings → AI Labyrinth | Keep off | Adds hidden nofollow honeypot links for non-compliant crawlers; none are present now. **V** |
+| 7 | Security → WAF custom rules / Rate limiting | Make sure nothing challenges `/`, `/llms*.txt`, `*.md`, `*.json`, `/sitemap.xml` | A challenge page is invisible to every crawler. Currently none observed. **V** |
+| 8 | AI Crawl Control → Analytics / robots.txt tracking | Turn on and read monthly | Shows which AI crawlers actually visit and whether they obey robots.txt: your measurement tool. **V** |
+| 9 | Caching → Configuration → **Crawler Hints** | Optional; free | Sends changed URLs to IndexNow, but only on cache `MISS` with a 200; your HTML is `cf-cache-status: DYNAMIC` so it would rarely fire. Our build already pings IndexNow on every production deploy. **V** |
+| 10 | Rules → Configuration Rules → **Markdown for Agents** | Only if you are on Pro+ | Converts HTML to Markdown for `Accept: text/markdown`; needs Pro/Business/Enterprise. On Free, `/about.md` and `/llms.txt` already cover it. **V** |
+| 11 | AI Search → *Search for Agents* (the dialog you opened) | Optional, low value | Instance indexes the site and exposes an MCP endpoint for agents; no effect on Google/ChatGPT/Perplexity discovery. Billing began 2026-12-01; the included monthly allowance (1,000 semantic + 1,000 full-text queries, 500 pages crawled per day on Workers Free) is plenty for a 25-page site. Any name works; use `satyansh-portfolio`. **V** |
+| 12 | Rules → Transform Rules → Response headers | Optional: add `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` | Today only HSTS is sent. Security headers are a minor trust/quality signal, not a ranking factor. **U** |
+| 13 | DNS → DNSSEC | On, if the delegation allows | Integrity of the zone; not an SEO lever. **U** |
+| 14 | SSL/TLS → mode Full (strict), Always Use HTTPS | Keep | HTTPS is already enforced with HSTS 2y. **V** (headers) |
+| 15 | Speed → Rocket Loader / Auto Minify | Keep off | Rocket Loader rewrites script tags (`data-cfasync` is already present from the email decoder); not needed for a prerendered site and it can delay JSON-LD-adjacent scripts. **U** |
+| 16 | Rules → Redirect Rules (Bulk Redirects) | Use when you move to your own domain | Page-to-page 301s for 180+ days. **U** (Google site-move docs cover the redirect advice) |
+| 17 | Analytics → Web Analytics | Optional | Privacy-friendly traffic numbers without cookies. **U** |
+
+Already fine (tested): HTTP/3, Brotli, LinkedIn/X/Slack/WhatsApp/Facebook/Discord preview bots all get the page and `og.png` (200).
