@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { achievements, mainProjects, timeline } from '../prerender/facts';
+import { mainProjects, now, links } from '../prerender/facts';
 
 const PAPER = '#efece6';
 const INK = '#141414';
@@ -19,9 +19,16 @@ const ABOUT: [string, string][] = [
 
 type Row = [label: string, text: string];
 
-const RECORD: Row[] = achievements.map((a, i) => [String(i + 1).padStart(2, '0'), a]);
 const WORK: Row[] = mainProjects.map((p) => [p.name.toUpperCase(), p.text]);
-const TIMELINE: Row[] = timeline.map((t) => [t.when.toUpperCase(), t.title]);
+const NOW: Row[] = now.items.map(([label, text]) => [label.toUpperCase(), text]);
+const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
+const CONTACT: Row[] = [
+  ['EMAIL', links.email],
+  ['GITHUB', bare(links.github)],
+  ['LINKEDIN', bare(links.linkedin)],
+  ['X', bare(links.x)],
+  ['KAGGLE', bare(links.kaggle)],
+];
 
 function sheet(): { c: HTMLCanvasElement; ctx: CanvasRenderingContext2D } {
   const c = document.createElement('canvas');
@@ -114,11 +121,14 @@ function drawPage(index: string, title: string, rows: Row[], twoLine: boolean, l
   ctx.fillRect(PAD, top - 30, W - PAD * 2, 2);
 
   const room = H - top - PAD;
-  let s = 1.6;
+  let s = 2.2;
   const measure = (k: number) => {
     let h = 0;
     rows.forEach(([, text]) => {
       ctx.font = `500 ${Math.round(28 * k)}px ${SANS}`;
+      const avail = W - PAD - (twoLine ? PAD : PAD + labelW * k);
+      // A single unbreakable word wider than the sheet (a long URL) forces a smaller scale.
+      if (text.split(' ').some((w) => ctx.measureText(w).width > avail)) h += 1e6;
       h += (twoLine ? 34 * k : 0) + wrap(ctx, text, W - PAD * 2).length * 36 * k + 26 * k;
     });
     return h;
@@ -234,7 +244,7 @@ const PaperHero: React.FC<PaperHeroProps> = ({ progress }) => {
     const bump = noiseTexture();
     bump.repeat.set(3, 4);
     const faceMat = () => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, bumpMap: bump, bumpScale: 0.6 });
-    const faces = [faceMat(), faceMat(), faceMat(), faceMat()]; // about, record, work, timeline
+    const faces = [faceMat(), faceMat(), faceMat(), faceMat()]; // about, work, now, contact
     // BoxGeometry order: +x, -x, +y, -y, +z, -z
     const body = new THREE.Mesh(new THREE.BoxGeometry(PW, PH, PW), [faces[1], faces[3], dark, dark, faces[0], faces[2]]);
     group.add(body);
@@ -312,7 +322,7 @@ const PaperHero: React.FC<PaperHeroProps> = ({ progress }) => {
       : Promise.resolve();
     fontsReady.then(() => {
       if (disposed) return;
-      const pages = [drawAbout(), drawPage('02', 'RECORD', RECORD, false, 70), drawPage('03', 'WORK', WORK, true), drawPage('05', 'TIMELINE', TIMELINE, false)];
+      const pages = [drawAbout(), drawPage('03', 'WORK', WORK, true), drawPage('04', 'NOW', NOW, true), drawPage('07', 'CONTACT', CONTACT, true)];
       pages.forEach((page, i) => {
         const tex = new THREE.CanvasTexture(page);
         tex.colorSpace = THREE.SRGBColorSpace;

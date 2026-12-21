@@ -185,3 +185,12 @@ export const links = {
   kaggle: 'https://www.kaggle.com/satyanshgaur1',
   resume: `${SITE}/resume.pdf`,
 };
+
+// What I'm doing right now. Edit this and `updated`; the page, prerendered HTML, profile.json and llms.txt all read it.
+export const now = {
+  updated: 'Dec 2026',
+  items: [
+    ['This month', 'Exams in December.'],
+    ['Next', 'Onboarding at Xindus in January.'],
+  ] as [string, string][],
+};

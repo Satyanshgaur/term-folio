@@ -1,0 +1,194 @@
+{
+  "synced": "2026-12-21",
+  "repos": [
+    {
+      "name": "term-folio",
+      "description": "A place where I update what I am upto",
+      "language": "TypeScript",
+      "stars": 0,
+      "url": "https://github.com/Satyanshgaur/term-folio",
+      "homepage": "https://satyansh.indevs.in/",
+      "pushed": "2026-12-19"
+    },
+    {
+      "name": "shipment_tracking_agent",
+      "description": "Where's my shipment? agent: deterministic diagnosis of cross-border parcel tracking + verified LLM replies + evals",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/Satyanshgaur/shipment_tracking_agent",
+      "homepage": null,
+      "pushed": "2026-12-06"
+    },
+    {
+      "name": "makaar",
+      "description": "Offline notes-to-LaTeX/Markdown/Word converter: photos of handwritten or printed pages in, real equations out. Runs on your laptop; nothing is uploaded.",
+      "language": "Rust",
+      "stars": 1,
+      "url": "https://github.com/Satyanshgaur/makaar",
+      "homepage": "https://makaar.sbs",
+      "pushed": "2026-11-18"
+    },
+    {
+      "name": "PIPEPYE",
+      "description": "Indigenous GPU-Accelerated Optimization Solver (Sovereign Alternative to Xpress / CPLEX)",
+      "language": "C++ / CUDA",
+      "stars": 2,
+      "url": "https://github.com/Satyanshgaur/PIPEPYE",
+      "homepage": null,
+      "pushed": "2026-11-18"
+    },
+    {
+      "name": "vaad",
+      "description": "Hindi/Hinglish tool calls for open models",
+      "language": "Python",
+      "stars": 1,
+      "url": "https://github.com/Satyanshgaur/vaad",
+      "homepage": null,
+      "pushed": "2026-11-12"
+    },
+    {
+      "name": "deeplearning_notebooks",
+      "description": "Deeplearning study material and personal understandings to refer back to when I need them",
+      "language": "Jupyter Notebook",
+      "stars": 0,
+      "url": "https://github.com/Satyanshgaur/deeplearning_notebooks",
+      "homepage": null,
+      "pushed": "2026-11-12"
+    },
+    {
+      "name": "sheldon-blog",
+      "description": "Blog for sheldon",
+      "language": "JavaScript",
+      "stars": 0,
+      "url": "https://github.com/Satyanshgaur/sheldon-blog",
+      "homepage": null,
+      "pushed": "2026-10-18"
+    },
+    {
+      "name": "CommuneOS",
+      "description": "A native ai agent driven platform, which personalises community experiences",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/Satyanshgaur/CommuneOS",
+      "homepage": null,
+      "pushed": "2026-10-01"
+    },
+    {
+      "name": "flacoro",
+      "description": "Share your projects without deploying, anywhere",
+      "language": null,
+      "stars": 0,
+      "url": "https://github.com/Satyanshgaur/flacoro",
+      "homepage": null,
+      "pushed": "2026-08-28"
+    },
+    {
+      "name": "sysprobe",
+      "description": "A friendly btop/top like CLI built for understanding inference",
+      "language": null,
+      "stars": 0,
+      "url": "https://github.com/Satyanshgaur/sysprobe",
+      "homepage": null,
+      "pushed": "2026-08-24"
+    },
+    {
+      "name": "recursive-self-modification",
+      "description": "A recursive self modification experiment inspired by godel-darwin machine",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/Satyanshgaur/recursive-self-modification",
+      "homepage": null,
+      "pushed": "2026-08-17"
+    },
+    {
+      "name": "PEFT-Benchmarking",
+      "description": "Full Fine-Tuning vs LoRA vs AdaLoRA vs Prefix Tuning vs IA³",
+      "language": "Python",
+      "stars": 2,
+      "url": "https://github.com/Satyanshgaur/PEFT-Benchmarking",
+      "homepage": null,
+      "pushed": "2026-08-14"
+    },
+    {
+      "name": "RainCast",
+      "description": "Physics-informed satellite communication simulator with inverse rain-rate retrieval and real-world climatology validation.",
+      "language": "Python",
+      "stars": 4,
+      "url": "https://github.com/Satyanshgaur/RainCast",
+      "homepage": "https://satyanshgaur.github.io/RainCast/",
+      "pushed": "2026-08-07"
+    },
+    {
+      "name": "ROSER",
+      "description": "An Autonomous AI Security Operations Center powered by Security Reasoning",
+      "language": null,
+      "stars": 1,
+      "url": "https://github.com/Satyanshgaur/ROSER",
+      "homepage": null,
+      "pushed": "2026-08-05"
+    },
+    {
+      "name": "readme-play",
+      "description": "Playinging around markdowns and SVGs to find if I can make something cool",
+      "language": null,
+      "stars": 1,
+      "url": "https://github.com/Satyanshgaur/readme-play",
+      "homepage": null,
+      "pushed": "2026-08-01"
+    },
+    {
+      "name": "lafufu",
+      "description": "A local-first behavioral intelligence platform that learns how digital systems behave, detects meaningful behavioral changes, and explains them in natural language",
+      "language": "Rust",
+      "stars": 0,
+      "url": "https://github.com/Satyanshgaur/lafufu",
+      "homepage": null,
+      "pushed": "2026-07-27"
+    },
+    {
+      "name": "gamecpp",
+      "description": "A game made to practice concepts and have somewhat fun with cpp development",
+      "language": "C++",
+      "stars": 0,
+      "url": "https://github.com/Satyanshgaur/gamecpp",
+      "homepage": null,
+      "pushed": "2026-07-21"
+    },
+    {
+      "name": "RecalNet",
+      "description": "Persistent Graph Memory Framework for Local LLM Systems",
+      "language": "Python",
+      "stars": 1,
+      "url": "https://github.com/Satyanshgaur/RecalNet",
+      "homepage": null,
+      "pushed": "2026-06-21"
+    },
+    {
+      "name": "plant_disease_classification",
+      "description": "Learning project to help farmers identify through a model which classifies diseases in plants through simple photos of its leaves",
+      "language": "Python",
+      "stars": 0,
+      "url": "https://github.com/Satyanshgaur/plant_disease_classification",
+      "homepage": null,
+      "pushed": "2026-05-26"
+    },
+    {
+      "name": "task-server-in-java",
+      "description": "A multithreaded task server for fun and learn in pure java",
+      "language": "Java",
+      "stars": 0,
+      "url": "https://github.com/Satyanshgaur/task-server-in-java",
+      "homepage": null,
+      "pushed": "2026-05-11"
+    },
+    {
+      "name": "orbit-ops",
+      "description": "A pollution forecasting platform made using data pipelining and machine learning",
+      "language": "TypeScript",
+      "stars": 0,
+      "url": "https://github.com/Satyanshgaur/orbit-ops",
+      "homepage": null,
+      "pushed": "2026-03-01"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { blogs } from '../data/blogs';
 import { projects } from '../data/projects';
-import { SITE, mainProjects, timeline, achievements, links, education } from './facts';
+import { SITE, mainProjects, timeline, achievements, links, education, now } from './facts';
+import { repos } from './repos';
 
 export interface PageMeta {
   path: string;
@@ -64,6 +65,8 @@ function home(): PageMeta {
 ${nav}
 <h2>Record</h2><ul>${achievements.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
 <h2>Main projects</h2><ul>${projs}</ul>
+<p><a href="/projects">All projects (${repos.length} public repositories)</a></p>
+<h2>Now (updated ${now.updated})</h2><ul>${now.items.map(([l, t]) => `<li><strong>${esc(l)}:</strong> ${esc(t)}</li>`).join('')}</ul>
 <h2>Timeline</h2><ul>${time}</ul>
 <h2>More project write-ups</h2><ul>${more}</ul>
 <h2>Writing</h2><ul>${writing}</ul>
@@ -137,6 +140,24 @@ function post(id: string, base: '/blog' | '/minddump'): PageMeta {
   };
 }
 
+function allProjects(): PageMeta {
+  const list = repos
+    .map(
+      (r) =>
+        `<li><a href="${r.url}"><strong>${esc(r.name)}</strong></a> — ${esc(r.description)}${r.language ? ` (${esc(r.language)})` : ''}${
+          r.homepage ? ` <a href="${r.homepage}">live</a>` : ''
+        }</li>`,
+    )
+    .join('');
+  return {
+    path: '/projects',
+    title: 'All projects — Satyansh Gaur',
+    description: `${repos.length} public repositories by Satyansh Gaur: LLM inference, GPU solvers, offline OCR, agents and ML experiments. Descriptions are from GitHub.`,
+    type: 'website',
+    body: `<main>${nav}<h1>All projects</h1><p>${repos.length} public repositories, with the one-line description from GitHub.</p><ul>${list}</ul></main>`,
+  };
+}
+
 function minddump(): PageMeta {
   const list = blogs
     .map((b) => `<li><a href="/minddump/${b.id}">${esc(b.title)}</a> — ${esc(b.date)}. ${esc(b.summary)}</li>`)
@@ -155,6 +176,7 @@ export const canonicalPath = (path: string) => (path.startsWith('/blog/') ? path
 export function allPages(): PageMeta[] {
   return [
     home(),
+    allProjects(),
     minddump(),
     ...projects.map((p) => project(p.id)),
     ...blogs.map((b) => post(b.id, '/minddump')),

@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import PaperHero from './PaperHero';
 import { LLMChatModal } from '../components/LLMChatModal';
 import { SnakeGameModal } from '../components/SnakeGameModal';
-import { mainProjects, timeline, achievements, links } from '../prerender/facts';
+import { mainProjects, timeline, achievements, links, now } from '../prerender/facts';
+import { repos } from '../prerender/repos';
 import { blogs } from '../data/blogs';
 import './landing.css';
 
@@ -11,7 +12,7 @@ interface LandingProps {
   onOpenTerminal: () => void;
 }
 
-const FACES: [string, string][] = [['01', 'About'], ['02', 'Record'], ['03', 'Work'], ['05', 'Timeline']];
+const FACES: [string, string][] = [['01', 'About'], ['03', 'Work'], ['04', 'Now'], ['07', 'Contact']];
 const TAGS = ['LLM inference', 'C++ / CUDA', 'Systems', 'Kaggle', 'Hackathons'];
 
 // Images are from the projects' own repos; `alt` says what the picture shows.
@@ -60,6 +61,7 @@ const BADGE = 'INFERENCE ✦ SYSTEMS ✦ C++ ✦ CUDA ✦ ';
 const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
   const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLElement>(null);
+  const bar = useRef<HTMLElement>(null);
   const progress = useRef(0);
   const [face, setFace] = useState(0);
   const [time, setTime] = useState(clock);
@@ -82,6 +84,9 @@ const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
       progress.current = p;
       st.style.setProperty('--p', p.toFixed(4));
       setFace(Math.min(Math.round(p * 3), 3));
+      // The blended bar turns blue over the yellow band, so it goes plain ink there.
+      const n = el.querySelector('#now')?.getBoundingClientRect();
+      bar.current?.classList.toggle('solid', !!n && n.top < 48 && n.bottom > 48);
     };
     onScroll();
     el.addEventListener('scroll', onScroll, { passive: true });
@@ -119,7 +124,7 @@ const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
 
   return (
     <div className="lp" ref={root}>
-      <header className="lp-bar">
+      <header className="lp-bar" ref={bar}>
         <a href="#top" className="lp-brand" onClick={(e) => go(e, 'top')}>
           <b>Satyansh Gaur</b>
           <span>Inference &amp; systems engineer</span>
@@ -130,6 +135,7 @@ const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
         <nav>
           <a href="#record" onClick={(e) => go(e, 'record')}>Record</a>
           <a href="#work" onClick={(e) => go(e, 'work')}>Work</a>
+          <a href="#now" onClick={(e) => go(e, 'now')}>Now</a>
           <a href="#writing" onClick={(e) => go(e, 'writing')}>Writing</a>
           <a href="#timeline" onClick={(e) => go(e, 'timeline')}>Timeline</a>
           <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
@@ -238,10 +244,33 @@ const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
               );
             })}
           </ol>
+          <Link to="/projects" className="lp-all">
+            <span>All projects <sup>{repos.length}</sup></span>
+            <span aria-hidden="true">→</span>
+          </Link>
         </section>
+      </main>
 
+      <section id="now" className="lp-now lp-reveal">
+        <div className="lp-main">
+          <p className="lp-now-meta">
+            <span className="lp-pulse" aria-hidden="true" /> <em>(04)</em> Now · updated {now.updated}
+          </p>
+          <h2>Now</h2>
+          <dl>
+            {now.items.map(([label, text]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <main className="lp-main">
         <section id="writing" className="lp-sec lp-writing lp-reveal">
-          <h2><em>(04)</em> Writing</h2>
+          <h2><em>(05)</em> Writing</h2>
           <ul className="lp-rows">
             {blogs.map((b) => (
               <li key={b.id}>
@@ -260,7 +289,7 @@ const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
         <div className="lp-led" aria-hidden="true" />
         <div className="lp-main">
           <div className="lp-sec lp-reveal">
-            <h2><em>(05)</em> Timeline</h2>
+            <h2><em>(06)</em> Timeline</h2>
             <ol className="lp-time">
               {timeline.map((t) => (
                 <li key={t.when + t.title}>

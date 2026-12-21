@@ -11,6 +11,7 @@ const server = await createServer({ server: { middlewareMode: true }, appType: '
 const { allPages, personJsonLd, canonicalPath: canon } = await server.ssrLoadModule('/src/prerender/render.ts');
 const facts = await server.ssrLoadModule('/src/prerender/facts.ts');
 const server2 = server;
+const { repos } = await server.ssrLoadModule('/src/prerender/repos.ts');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const template = await readFile(join(dist, 'index.html'), 'utf8');
@@ -71,6 +72,8 @@ await writeFile(
       projects: facts.mainProjects,
       achievements: facts.achievements,
       timeline: facts.timeline,
+      now: facts.now,
+      repositories: repos.map(({ name, description, language, url }) => ({ name, description, language, url })),
       links: facts.links,
     },
     null,
@@ -100,11 +103,17 @@ const llms = [
   '## Record',
   ...facts.achievements.map((a) => `- ${a}`),
   '',
+  `## Now (updated ${facts.now.updated})`,
+  ...facts.now.items.map(([l, t]) => `- ${l}: ${t}`),
+  '',
   '## Timeline',
   ...facts.timeline.map((t) => `- ${t.when}: ${t.title}.${t.text ? ` ${t.text}` : ''}${t.href ? ` ${t.href}` : ''}`),
   '',
   '## Projects (public repos)',
   ...facts.mainProjects.map((p) => `- ${p.name}: ${p.text} ${p.href}`),
+  '',
+  `## All public repositories (${repos.length}), descriptions from GitHub: ${SITE}/projects`,
+  ...repos.map((r) => `- ${r.name}: ${r.description} ${r.url}`),
   '',
   '## Tools used (only what a repo shows)',
   facts.toolsUsed.join(', '),
