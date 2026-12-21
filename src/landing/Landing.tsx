@@ -12,7 +12,7 @@ interface LandingProps {
   onOpenTerminal: () => void;
 }
 
-const FACES: [string, string][] = [['01', 'About'], ['03', 'Work'], ['04', 'Now'], ['07', 'Contact']];
+const FACES: [string, string][] = [['01', 'About'], ['03', 'Now'], ['04', 'Work'], ['07', 'Contact']];
 const TAGS = ['LLM inference', 'C++ / CUDA', 'Systems', 'Kaggle', 'Hackathons'];
 
 // Images are from the projects' own repos; `alt` says what the picture shows.
@@ -134,8 +134,8 @@ const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
         </p>
         <nav>
           <a href="#record" onClick={(e) => go(e, 'record')}>Record</a>
-          <a href="#work" onClick={(e) => go(e, 'work')}>Work</a>
           <a href="#now" onClick={(e) => go(e, 'now')}>Now</a>
+          <a href="#work" onClick={(e) => go(e, 'work')}>Work</a>
           <a href="#writing" onClick={(e) => go(e, 'writing')}>Writing</a>
           <a href="#timeline" onClick={(e) => go(e, 'timeline')}>Timeline</a>
           <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
@@ -202,9 +202,28 @@ const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
             </figure>
           </div>
         </section>
+      </main>
 
+      <section id="now" className="lp-now lp-reveal">
+        <div className="lp-main">
+          <p className="lp-now-meta">
+            <span className="lp-pulse" aria-hidden="true" /> <em>(03)</em> Now · updated {now.updated}
+          </p>
+          <h2>Now</h2>
+          <dl>
+            {now.items.map(([label, text]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <main className="lp-main">
         <section id="work" className="lp-sec lp-work lp-reveal">
-          <h2><em>(03)</em> Work</h2>
+          <h2><em>(04)</em> Work</h2>
           <ol className="lp-cards">
             {mainProjects.map((p, i) => {
               const art = ART[p.name];
@@ -249,26 +268,7 @@ const Landing: React.FC<LandingProps> = ({ onOpenTerminal }) => {
             <span aria-hidden="true">→</span>
           </Link>
         </section>
-      </main>
 
-      <section id="now" className="lp-now lp-reveal">
-        <div className="lp-main">
-          <p className="lp-now-meta">
-            <span className="lp-pulse" aria-hidden="true" /> <em>(04)</em> Now · updated {now.updated}
-          </p>
-          <h2>Now</h2>
-          <dl>
-            {now.items.map(([label, text]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <main className="lp-main">
         <section id="writing" className="lp-sec lp-writing lp-reveal">
           <h2><em>(05)</em> Writing</h2>
           <ul className="lp-rows">

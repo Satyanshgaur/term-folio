@@ -64,9 +64,9 @@ function home(): PageMeta {
 <p>Computer science undergraduate (${education.school}, ${education.cgpa} CGPA, class of ${education.graduating}) in New Delhi, working toward inference and systems engineering: LLM inference, GPUs, C++/CUDA, small models on consumer hardware.</p>
 ${nav}
 <h2>Record</h2><ul>${achievements.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+<h2>Now (updated ${now.updated})</h2><ul>${now.items.map(([l, t]) => `<li><strong>${esc(l)}:</strong> ${esc(t)}</li>`).join('')}</ul>
 <h2>Main projects</h2><ul>${projs}</ul>
 <p><a href="/projects">All projects (${repos.length} public repositories)</a></p>
-<h2>Now (updated ${now.updated})</h2><ul>${now.items.map(([l, t]) => `<li><strong>${esc(l)}:</strong> ${esc(t)}</li>`).join('')}</ul>
 <h2>Timeline</h2><ul>${time}</ul>
 <h2>More project write-ups</h2><ul>${more}</ul>
 <h2>Writing</h2><ul>${writing}</ul>

@@ -244,7 +244,7 @@ const PaperHero: React.FC<PaperHeroProps> = ({ progress }) => {
     const bump = noiseTexture();
     bump.repeat.set(3, 4);
     const faceMat = () => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, bumpMap: bump, bumpScale: 0.6 });
-    const faces = [faceMat(), faceMat(), faceMat(), faceMat()]; // about, work, now, contact
+    const faces = [faceMat(), faceMat(), faceMat(), faceMat()]; // about, now, work, contact
     // BoxGeometry order: +x, -x, +y, -y, +z, -z
     const body = new THREE.Mesh(new THREE.BoxGeometry(PW, PH, PW), [faces[1], faces[3], dark, dark, faces[0], faces[2]]);
     group.add(body);
@@ -322,7 +322,7 @@ const PaperHero: React.FC<PaperHeroProps> = ({ progress }) => {
       : Promise.resolve();
     fontsReady.then(() => {
       if (disposed) return;
-      const pages = [drawAbout(), drawPage('03', 'WORK', WORK, true), drawPage('04', 'NOW', NOW, true), drawPage('07', 'CONTACT', CONTACT, true)];
+      const pages = [drawAbout(), drawPage('03', 'NOW', NOW, true), drawPage('04', 'WORK', WORK, true), drawPage('07', 'CONTACT', CONTACT, true)];
       pages.forEach((page, i) => {
         const tex = new THREE.CanvasTexture(page);
         tex.colorSpace = THREE.SRGBColorSpace;
