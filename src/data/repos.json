@@ -2,13 +2,49 @@
   "synced": "2026-12-21",
   "repos": [
     {
+      "name": "vaad",
+      "description": "Hindi/Hinglish tool calls for open models: a value guard between speech-to-text and agent tools (library, CLI, Pipecat, LiveKit, OpenAI-compatible gateway).",
+      "language": "Python",
+      "stars": 1,
+      "url": "https://github.com/Satyanshgaur/vaad",
+      "homepage": "https://satyansh.indevs.in/projects",
+      "pushed": "2026-12-21"
+    },
+    {
+      "name": "makaar",
+      "description": "Offline notes-to-LaTeX/Markdown/Word converter: photos of handwritten or printed pages in, real equations out. Runs on your laptop; nothing is uploaded.",
+      "language": "Rust",
+      "stars": 1,
+      "url": "https://github.com/Satyanshgaur/makaar",
+      "homepage": "https://makaar.sbs",
+      "pushed": "2026-12-21"
+    },
+    {
+      "name": "PEFT-Benchmarking",
+      "description": "Benchmark of full fine-tuning vs LoRA, AdaLoRA, Prefix Tuning and IA3 on BERT/DistilBERT (SST-2, MRPC, RTE): accuracy, VRAM, training time, seed variance.",
+      "language": "Python",
+      "stars": 2,
+      "url": "https://github.com/Satyanshgaur/PEFT-Benchmarking",
+      "homepage": "https://satyansh.indevs.in/minddump/peft-failure-modes",
+      "pushed": "2026-12-21"
+    },
+    {
+      "name": "PIPEPYE",
+      "description": "GPU-accelerated LP/MILP/QP optimization solver in C++20/CUDA: dual simplex, PDHG on GPU, presolve, branch and bound. Matches or beats HiGHS on 8 of 12 Netlib instances.",
+      "language": "C++ / CUDA",
+      "stars": 2,
+      "url": "https://github.com/Satyanshgaur/PIPEPYE",
+      "homepage": "https://satyansh.indevs.in/projects",
+      "pushed": "2026-12-21"
+    },
+    {
       "name": "term-folio",
       "description": "A place where I update what I am upto",
       "language": "TypeScript",
       "stars": 0,
       "url": "https://github.com/Satyanshgaur/term-folio",
       "homepage": "https://satyansh.indevs.in/",
-      "pushed": "2026-12-19"
+      "pushed": "2026-12-21"
     },
     {
       "name": "shipment_tracking_agent",
@@ -18,33 +54,6 @@
       "url": "https://github.com/Satyanshgaur/shipment_tracking_agent",
       "homepage": null,
       "pushed": "2026-12-06"
-    },
-    {
-      "name": "makaar",
-      "description": "Offline notes-to-LaTeX/Markdown/Word converter: photos of handwritten or printed pages in, real equations out. Runs on your laptop; nothing is uploaded.",
-      "language": "Rust",
-      "stars": 1,
-      "url": "https://github.com/Satyanshgaur/makaar",
-      "homepage": "https://makaar.sbs",
-      "pushed": "2026-11-18"
-    },
-    {
-      "name": "PIPEPYE",
-      "description": "Indigenous GPU-Accelerated Optimization Solver (Sovereign Alternative to Xpress / CPLEX)",
-      "language": "C++ / CUDA",
-      "stars": 2,
-      "url": "https://github.com/Satyanshgaur/PIPEPYE",
-      "homepage": null,
-      "pushed": "2026-11-18"
-    },
-    {
-      "name": "vaad",
-      "description": "Hindi/Hinglish tool calls for open models",
-      "language": "Python",
-      "stars": 1,
-      "url": "https://github.com/Satyanshgaur/vaad",
-      "homepage": null,
-      "pushed": "2026-11-12"
     },
     {
       "name": "deeplearning_notebooks",
@@ -66,11 +75,11 @@
     },
     {
       "name": "CommuneOS",
-      "description": "A native ai agent driven platform, which personalises community experiences",
+      "description": "Multi-agent FastAPI platform that personalises community experiences: 6 agents, 28 endpoints. Winner, Paytm GenAI Hackathon 2026.",
       "language": "Python",
       "stars": 0,
       "url": "https://github.com/Satyanshgaur/CommuneOS",
-      "homepage": null,
+      "homepage": "https://satyansh.indevs.in/projects",
       "pushed": "2026-10-01"
     },
     {
@@ -99,15 +108,6 @@
       "url": "https://github.com/Satyanshgaur/recursive-self-modification",
       "homepage": null,
       "pushed": "2026-08-17"
-    },
-    {
-      "name": "PEFT-Benchmarking",
-      "description": "Full Fine-Tuning vs LoRA vs AdaLoRA vs Prefix Tuning vs IA³",
-      "language": "Python",
-      "stars": 2,
-      "url": "https://github.com/Satyanshgaur/PEFT-Benchmarking",
-      "homepage": null,
-      "pushed": "2026-08-14"
     },
     {
       "name": "RainCast",
@@ -156,11 +156,11 @@
     },
     {
       "name": "RecalNet",
-      "description": "Persistent Graph Memory Framework for Local LLM Systems",
+      "description": "Persistent graph memory framework for local LLM systems: knowledge graph, GraphRAG-style retrieval, SQLite, Ollama.",
       "language": "Python",
       "stars": 1,
       "url": "https://github.com/Satyanshgaur/RecalNet",
-      "homepage": null,
+      "homepage": "https://satyansh.indevs.in/projects",
       "pushed": "2026-06-21"
     },
     {

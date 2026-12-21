@@ -25,9 +25,9 @@ edit vaad "Hindi/Hinglish tool calls for open models: a value guard between spee
 edit RainCast "Physics-informed satellite communication simulator with inverse rain-rate retrieval and real-world climatology validation." \
   "satellite-communication,rain-attenuation,itu-r,simulation,physics-informed,machine-learning,kaggle,python"
 edit CommuneOS "Multi-agent FastAPI platform that personalises community experiences: 6 agents, 28 endpoints. Winner, Paytm GenAI Hackathon 2026." \
-  "multi-agent,llm-agents,fastapi,chromadb,rag,hackathon,python"
+  "multi-agent,llm-agents,fastapi,chromadb,rag,hackathon,python" "$SITE/projects"
 edit RecalNet "Persistent graph memory framework for local LLM systems: knowledge graph, GraphRAG-style retrieval, SQLite, Ollama." \
-  "llm-memory,knowledge-graph,graphrag,local-llm,ollama,sqlite,rag,python"
+  "llm-memory,knowledge-graph,graphrag,local-llm,ollama,sqlite,rag,python" "$SITE/projects"
 # makaar already has good topics; add the model/runtime names people search for.
 gh repo edit "$U/makaar" --add-topic paddleocr --add-topic vision-language-model --add-topic desktop-app --add-topic offline-first --add-topic rust
 echo done
