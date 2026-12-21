@@ -8,7 +8,9 @@ const CONTEXT = "SATYANSH GAUR\nComputer science undergraduate, B.Tech, Computer
 // Free OpenRouter models, tried in order. A model that 404s, rate-limits or answers empty is skipped.
 const MODELS = [
   'google/gemma-4-31b-it:free',
+  'google/gemma-4-26b-a4b-it:free',
   'z-ai/glm-5.3:free',
+  'nvidia/nemotron-3.5-lightning:free',
   'nvidia/nemotron-3-ultra-550b-a55b:free',
 ];
 
@@ -75,7 +77,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         },
         // One user message, no system role: some free models reject system/developer instructions.
         body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt(question) }], max_tokens: 400, temperature: 0.2 }),
-        signal: AbortSignal.timeout(25_000),
+        signal: AbortSignal.timeout(15_000),
       });
       const data = (await r.json().catch(() => ({}))) as Upstream;
       if (r.status === 401) {
